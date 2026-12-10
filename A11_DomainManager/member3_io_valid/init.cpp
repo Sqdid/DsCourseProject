@@ -6,15 +6,14 @@ void DomainDataTool::releasePointer()
     {
         delete[] pointer;
         pointer = nullptr;
-        domain_count = 0;
         domain_capacity = 0;
     }
 }
 
-bool DomainDataTool::ensureCapacity(int need)
+void DomainDataTool::ensureCapacity(int need)
 {
     if (need <= domain_capacity) 
-        return true;
+        return;
     int newCapacity;
     if(domain_capacity != 0)
         newCapacity = domain_capacity;
@@ -24,13 +23,11 @@ bool DomainDataTool::ensureCapacity(int need)
         newCapacity *= 2;
     DomainInfo* newPointer = new DomainInfo[newCapacity];
     if (!newPointer) 
-        return false;
-    for (int i = 0; i < domain_count; ++i) 
-        newPointer[i] = pointer[i];
+        return;
     delete[] pointer;
     pointer = newPointer;
     domain_capacity = newCapacity;
-    return true;
+    return;
 }
 
 int DomainDataTool::stringCmp(const char* a, const char* b) const
@@ -77,22 +74,23 @@ void DomainDataTool::compareSpeed(DomainTree& tree, DomainOperator& oper, Domain
 {
     clock_t start, end;
     int count = 0;
-    tree.getAll(pointer, 256, count);
+    ensureCapacity(1024);
+    tree.getAll(pointer, 1024, count);
 
     start = clock();
-    DomainInfo tmp;
-    oper.findInTree(tree, aimInfo, tmp);
+    DomainInfo temp;
+    oper.findInTree(tree, aimInfo, temp);
     end = clock();
     double treesearchTime = static_cast<double>(end - start) / CLOCKS_PER_SEC;
 
     start = clock();
-    DomainInfo outPutInfo;
-    DomainInfo *sortedArr = tool.quickSort(arr, count, 0);
-    tool.binarySearch(sortedArr, count, aimInfo, outPutInfo);
+    DomainInfo *sortedArr = tool.quickSort(pointer, count, 0);
+    tool.binarySearch(sortedArr, count, aimInfo, temp);
     end = clock();
     double binarysearchTime = static_cast<double>(end - start) / CLOCKS_PER_SEC;
 
     printf("树内查找时间: %.6f seconds\n", treesearchTime);
     printf("排序后折半查找时间: %.6f seconds\n", binarysearchTime);
-    delete[] arr;
+    delete[] sortedArr;
+    releasePointer();
 }

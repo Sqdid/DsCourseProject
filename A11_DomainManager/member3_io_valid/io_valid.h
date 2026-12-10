@@ -15,15 +15,14 @@ class DomainDataTool
 {
     private:
     DomainInfo* pointer = nullptr;
-    int domain_count = 0;
     int domain_capacity = 0;
-    bool ensureCapacity(int need);//确保数组容量
+    void ensureCapacity(int need);//确保数组容量
     void releasePointer();
     int stringCmp(const char* a, const char* b) const;
     bool lessThan(const DomainInfo& x, const DomainInfo& y, int sortBy) const;
 
     public:
-    DomainDataTool() : pointer(nullptr), domain_count(0), domain_capacity(0) {}
+    DomainDataTool() : pointer(nullptr), domain_capacity(0) {}
     ~DomainDataTool() { releasePointer(); }
     DomainDataTool(const DomainDataTool&) = delete;
     DomainDataTool& operator=(const DomainDataTool&) = delete;
