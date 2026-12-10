@@ -7,7 +7,7 @@ bool DomainDataTool::checkDomain(const char* domain)
     for (;*domain != '\0';domain++) 
     {
         char ch = *domain;
-        if (!((ch >='a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '.' || ch == '-')) 
+        if (!((ch >='A' && ch <= 'Z') || (ch >='a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '.' || ch == '-')) 
             return false;
     }
     return true;

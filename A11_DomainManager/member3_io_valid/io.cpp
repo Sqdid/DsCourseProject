@@ -5,12 +5,18 @@ Status DomainDataTool::loadFile(const char* path, DomainTree& tree)
     FILE* file = fopen(path, "r");
     if (!file) 
         return Status::ERR_NOT_FOUND;
-    DomainInfo info;
-    while (fscanf(file, "%256s %19s %19s %d", info.fullDomain, info.category, info.ip, &info.hitCount) == 4) 
+    int count = 0;
+    char line[1024];
+    ensureCapacity(1024);
+    while (fgets(line, sizeof(line), file)) 
     {
-        tree.insertDomain();
+        if (sscanf(line, "%256s %19s %19s %d", pointer[count].fullDomain, pointer[count].category, pointer[count].ip, &pointer[count].hitCount) == 4) 
+        {
+            tree.insertDomain(pointer[count]);
+            count++;
+        }
     }
-
+    releasePointer();
     fclose(file);
     return Status::OK;
 }
@@ -20,14 +26,17 @@ Status DomainDataTool::saveFile(const char* path, DomainTree& tree)
     FILE* file = fopen(path, "w");
     if (!file) 
         return Status::ERR_NOT_FOUND;
-    DomainInfo* allDomains;
-    int count = tree.getAll();
+    
+    int count = 0;
+    ensureCapacity(1024);
+    tree.getAll(pointer, 1024, count);
 
     for (int i = 0; i < count; ++i) 
     {
-        fprintf(file, "%s %s %s %d\n", allDomains[i].fullDomain, allDomains[i].category, allDomains[i].ip, allDomains[i].hitCount);
+        fprintf(file, "%s %s %s %d\n", pointer[i].fullDomain, pointer[i].category, pointer[i].ip, pointer[i].hitCount);
     }
 
     fclose(file);
+    releasePointer();
     return Status::OK;
 }
