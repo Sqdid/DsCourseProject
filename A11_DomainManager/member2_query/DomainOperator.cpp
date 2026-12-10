@@ -2,7 +2,7 @@
 
 #include <cstdlib>
 #include <cstring>
-
+#include "../common/splitDomain.h"
 DomainOperator::DomainOperator() {
 
 }
@@ -21,26 +21,63 @@ bool DomainOperator::equals(char* a,char* b) {
     return false;
 }
 
+bool DomainOperator::removeChildTree(TreeNode *parent, char *label) {
+    if (parent==nullptr||label==nullptr) {
+        return false;
+    }
+    TreeNode** link=&parent->firstChild;
+    while (*link!=nullptr) {
+        if (!equals((*link)->label,label)) {
+            link=&(*link)->nextSibling;
+        }
+        else {
+            break;
+        }
+    }
+    if (*link==nullptr) {
+        return false;
+    }
+    TreeNode* temp=*link;
+    *link=temp->nextSibling;
+    temp->nextSibling=nullptr;
+    freeTree(temp);
+    return true;
+}
+void DomainOperator::freeTree(TreeNode* parent) {
+    TreeNode* child=parent->firstChild;
+    while (child!=nullptr) {
+        TreeNode* next=child->nextSibling;
+        freeTree(child);
+        child=next;
+    }
+    delete parent;
+}
 TreeNode* DomainOperator::find(char* target,TreeNode* parent) {
-    if (parent== nullptr) return nullptr;
+    if (parent== nullptr||target == nullptr) return nullptr;
     TreeNode* root = parent->firstChild;
-    while (!DomainOperator::equals(root->label,target)) {
+    while (root!=nullptr&&!equals(root->label,target)) {
         root=root->nextSibling;
     }
     return root;
 }
-Status DomainOperator::removeDomain(DomainTree& tree,const char* fullDomain) {
-    char** str=(char**)malloc(sizeof(char*));
+
+TreeNode* DomainOperator::findNode(DomainTree& tree,const char* fullDomain) {//逐层查找
     TreeNode* root=tree.getRoot();
-    DomainOperator::remove(root,str);
-    free(str);
-    return Status::OK;
-}
-void DomainOperator::remove(TreeNode* parent,char** domain) {
-    if (parent== nullptr) return;
-    TreeNode* temp=DomainOperator::find(*domain,parent);
-    remove(temp,++domain);
-    if (temp->firstChild==nullptr) {
-        delete temp;
+    int setNum=0;
+    int maxCap=1;
+    for (const char *c = fullDomain;*c!='\0';c++) {
+        if (*c=='.') {
+            maxCap++;
+        }
     }
+    auto seg=new char [maxCap][64];
+    splitDomain(fullDomain,seg,maxCap,setNum);
+    TreeNode* cur=root;
+    for (int i=0;i<setNum;i++) {
+        cur=find(seg[i],cur);
+        if (cur==nullptr) {
+            return nullptr;
+        }
+    }
+    return cur;
 }
