@@ -9,7 +9,7 @@ void splitDomain(const char* fullDomain,char seg[][64],int maxCap,int&segNum)
     }
     int len=0;
     int charcnt=0;
-    while(fullDomain[len]!='\0'&&fullDomain[len]!=' '&&fullDomain[len]!=nullptr)
+    while(fullDomain[len]!='\0'&&fullDomain[len]!=' ')
     {
         len++;
     }
