@@ -1,10 +1,10 @@
-#include "findInTree.h"
 #include "../common/splitDomain.h"
+#include "DomainOperator.h"
 #include <cstdlib>
 
 Status DomainOperator::findInTree(DomainTree& tree,const char* fullDomain,DomainInfo& outInfo) {//逐层查找
     TreeNode* n=DomainOperator::findNode(tree,fullDomain);
-    if (n==nullptr) {
+    if (n==nullptr||!n->isValid) {
         return Status::ERR_NOT_FOUND;
     }
     outInfo=n->info;
@@ -13,7 +13,7 @@ Status DomainOperator::findInTree(DomainTree& tree,const char* fullDomain,Domain
 
 Status DomainOperator::updateDomain(DomainTree &tree, const char *fullDomain, const DomainInfo &newInfo) {
     TreeNode* n=DomainOperator::findNode(tree,fullDomain);
-    if (n==nullptr) {
+    if (n==nullptr||!n->isValid) {
         return Status::ERR_NOT_FOUND;
     }
     n->info=newInfo;
@@ -32,12 +32,15 @@ Status DomainOperator::removeDomain(DomainTree& tree,const char* fullDomain) {
             maxCap++;
         }
     }
-    auto seg=new char [maxCap][64];
+    auto seg=new char [maxCap][256];
     splitDomain(fullDomain,seg,maxCap,setNum);
     for (int i=0;i<setNum-1;i++) {
         root=find(seg[i],root);
     }
     bool found=false;
+    if (setNum<=0) {
+        return Status::ERR_NOT_FOUND;
+    }
     found=removeChildTree(root,seg[setNum-1]);
     if (found==false) {
         return Status::ERR_NOT_FOUND;
@@ -49,5 +52,11 @@ Status DomainOperator::getStats(DomainTree &tree, int &outTotal, int &outHeight)
     TreeNode* root=tree.getRoot();
     outTotal=0;
     outHeight=0;
-
+    if (root==nullptr) {
+        return Status::ERR_NOT_FOUND;
+    }
+    outTotal=0;
+    outHeight=0;
+    stats(root,0,outTotal,outHeight);
+    return Status::OK;
 }

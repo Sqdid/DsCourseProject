@@ -10,6 +10,7 @@ class DomainOperator {
     TreeNode* findNode(DomainTree& tree,const char* fullDomain);
     bool removeChildTree(TreeNode* parent,char* label);
     void freeTree(TreeNode* parent);
+    void stats(TreeNode* root,int depth,int &total,int &height);
 public:
     DomainOperator();
     ~DomainOperator();

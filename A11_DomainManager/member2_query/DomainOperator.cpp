@@ -70,14 +70,28 @@ TreeNode* DomainOperator::findNode(DomainTree& tree,const char* fullDomain) {//é
             maxCap++;
         }
     }
-    auto seg=new char [maxCap][64];
+    auto seg=new char [maxCap][256];
     splitDomain(fullDomain,seg,maxCap,setNum);
     TreeNode* cur=root;
     for (int i=0;i<setNum;i++) {
         cur=find(seg[i],cur);
-        if (cur==nullptr) {
-            return nullptr;
+        if (cur==nullptr||!cur->isValid) {
+            break;
         }
     }
+    delete [] seg;
     return cur;
+}
+
+void DomainOperator::stats(TreeNode* root, int depth, int &total, int &height) {
+    if (root==nullptr) return;
+    if (root->isValid) {
+        total++;
+    }
+    if (depth>height) {
+        height=depth;
+    }
+    for (TreeNode* child=root->firstChild;child!=nullptr;child=child->nextSibling) {
+        stats(child,depth+1,total,height);
+    }
 }
