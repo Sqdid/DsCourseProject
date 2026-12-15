@@ -41,7 +41,7 @@
   - `listByTLD(const char* tld, DomainInfo* outArr, int maxCap, int& outCount)`：按顶层域分类导出该类下全部域名 → 返回 `Status`
   - `getAll(DomainInfo* outArr, int maxCap, int& outCount)`：先序遍历整棵树导出全部有效域名
 
-### Member 2（邓承毓）`../A11_DomainManager/member2_query` — `class DomainOperator`（运维查找与统计类）
+### Member 2（）`../A11_DomainManager/member2_query` — `class DomainOperator`（运维查找与统计类）
 - **`private`**：内部辅助函数（如递归释放子树、计算树高）
 - **`public`**：
   - `findInTree(DomainTree& tree, const char* fullDomain, DomainInfo& outInfo)`：沿孩子兄弟链表逐层查找 → 返回 `Status`
