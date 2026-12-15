@@ -44,11 +44,11 @@
 ## 二、各成员封装的类与核心接口（4 人 4 类）
 
 ### Member 1（谢哲贤，组长）`member1_segtree_adt/` — `template<typename T> class SegmentTree`（STL 线段树 ADT）
-- **`private`**：基于 `std::vector` 的树节点数组（存 `sum`、`min`、`max`、`lazy` 懒标记）、元素个数 `n`、内部递归 `build` / `pushUp` / `pushDown` / `update` / `query`
+- **`private`**：基于 `std::vector` 的树节点数组（存 `sum`、`min`、`max`，**不使用懒标记**）、元素个数 `n`、内部递归 `build` / `pushUp` / `update` / `query`
 - **`public`**：
   - `build(const std::vector<T>& initData)`：$O(n)$ 建树 → 返回 `B02Status`
   - `pointUpdate(int idx, T newVal)`：$O(\log n)$ 单点修改 → 返回 `B02Status`
-  - `rangeAdd(int l, int r, T delta)`：$O(\log n)$ 区间统一加/减（带懒标记）→ 返回 `B02Status`
+  - `rangeAdd(int l, int r, T delta)`：区间 `[l, r]` 统一加/减（无懒标记，直接更新区间内各叶子并自底向上 `pushUp`）→ 返回 `B02Status`
   - `rangeQuery(int l, int r, RangeStats& outStats)`：$O(\log n)$ 一次查出区间总量、最小值、最大值 → 返回 `B02Status`
   - `size()`：返回当前维护的区间段数
 
