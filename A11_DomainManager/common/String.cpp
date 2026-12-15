@@ -1,6 +1,6 @@
 #include"String.h"
 
-bool strCmp(char*str1,char*str2)
+bool strCmp(const char*str1,const char*str2)
 {
     int i=0;
     while(true)
@@ -18,7 +18,7 @@ bool strCmp(char*str1,char*str2)
     }
 }
 
-void strCopy(char*str1,char *str2)
+void strCopy(char*str1,const char *str2)
 {
     int i=0;
     while(str2[i]!='\0')
