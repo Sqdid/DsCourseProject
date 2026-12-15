@@ -75,7 +75,7 @@ TreeNode* DomainOperator::findNode(DomainTree& tree,const char* fullDomain) {//é
     TreeNode* cur=root;
     for (int i=0;i<setNum;i++) {
         cur=find(seg[i],cur);
-        if (cur==nullptr||!cur->isValid) {
+        if (cur==nullptr) {
             break;
         }
     }
