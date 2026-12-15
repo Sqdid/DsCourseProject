@@ -50,13 +50,11 @@ Status DomainOperator::removeDomain(DomainTree& tree,const char* fullDomain) {
 
 Status DomainOperator::getStats(DomainTree &tree, int &outTotal, int &outHeight) {
     TreeNode* root=tree.getRoot();
-    outTotal=0;
-    outHeight=0;
+    outTotal=1;
+    outHeight=1;
     if (root==nullptr) {
         return Status::ERR_NOT_FOUND;
     }
-    outTotal=0;
-    outHeight=0;
-    stats(root,0,outTotal,outHeight);
+    stats(root,1,outTotal,outHeight);
     return Status::OK;
 }
