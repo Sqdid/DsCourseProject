@@ -12,10 +12,10 @@
 
 | 成员 | 姓名 | A11 专属目录 | B02 专属目录 |
 | :---: | :---: | :--- | :--- |
-| Member 1（组长） | 谢哲贤 | `A11_DomainManager/member1_tree/` | 待定 |
-| Member 2 | 邓承毓 | `A11_DomainManager/member2_query/` | 待定 |
-| Member 3 | 邹国鹏 | `A11_DomainManager/member3_io_valid/` | 待定 |
-| Member 4 | 何丞锐 | `A11_DomainManager/member4_ui_app/` | 待定 |
+| Member 1（组长） | 谢哲贤 | `A11_DomainManager/member1_tree/` | `B02_SegmentTree/member1_segtree_adt/` |
+| Member 2 | 邓承毓 | `A11_DomainManager/member2_query/` | `B02_SegmentTree/member2_ticket_sys/` |
+| Member 3 | 邹国鹏 | `A11_DomainManager/member3_io_valid/` | `B02_SegmentTree/member3_io_bench/` |
+| Member 4 | 何丞锐 | `A11_DomainManager/member4_ui_app/` | `B02_SegmentTree/member4_ui_app/` |
 
 > **协作铁律**：
 > 1. **只改自己文件夹**下的代码与个人验收程序，不要修改别人文件夹。
