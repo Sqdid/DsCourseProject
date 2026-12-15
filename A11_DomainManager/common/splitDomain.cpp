@@ -1,6 +1,6 @@
 #include"splitDomain.h"
 
-void splitDomain(const char* fullDomain,char seg[][64],int maxCap,int&segNum)
+void splitDomain(const char* fullDomain,char seg[][256],int maxCap,int&segNum)
 {
     segNum=0;
     if(fullDomain==nullptr)
@@ -9,13 +9,13 @@ void splitDomain(const char* fullDomain,char seg[][64],int maxCap,int&segNum)
     }
     int len=0;
     int charcnt=0;
-    while(fullDomain[len]!='\0'&&fullDomain[len]!=' '&&fullDomain[len]!=nullptr)
+    while(fullDomain[len]!='\0'&&fullDomain[len]!=' ')
     {
         len++;
     }
     for(int i=len-1;i>=0;i--)
     {
-        if(segNum>=maxCap||charcnt>=63)
+        if(segNum>=maxCap||charcnt>=255)
         {
             return;
         }
@@ -32,6 +32,7 @@ void splitDomain(const char* fullDomain,char seg[][64],int maxCap,int&segNum)
         if(i==0)
         {
             seg[segNum][charcnt]='\0';
+            segNum++;
         }
     }
     for(int i=0;i<segNum;i++)
@@ -43,7 +44,7 @@ void splitDomain(const char* fullDomain,char seg[][64],int maxCap,int&segNum)
             num++;
             charCnt++;
         }
-        char temp[64];
+        char temp[256];
         for(int j=0;j<num;j++)
         {
             temp[j]=seg[i][num-j-1];

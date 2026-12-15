@@ -3,7 +3,7 @@
 
 DomainTree:: DomainTree()
 {
-    TreeNode* root=new TreeNode;
+    root=new TreeNode;
     root->isValid=false;
     root->label[0]='.';
     root->label[1]='\0';
