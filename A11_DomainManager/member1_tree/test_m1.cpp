@@ -1,6 +1,7 @@
 #include<iostream>
 #include"DomainTree.h"
 #include"../common/String.h"
+#include""
 using namespace std;
 
 Status res;
@@ -24,5 +25,11 @@ int main()
         {
             cout << "the domain has existed\n";
         }
+    }
+    while(1)
+    {
+        char search[257];
+        cin >> search;
+
     }
 }
