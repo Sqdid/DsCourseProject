@@ -67,9 +67,9 @@ DsCourseProject/
   - `member4_ui_app`（何丞锐）：EasyX 交互界面、树形层级与统计图绘制及整组组装联调。
 
 ### 2. B02：线段树及其应用（高铁区间余票调度系统）
-- **核心技术要求**：基于 **C++ 模板类（STL 框架）** 设计并实现线段树 ADT（含懒标记）；落地高铁区间余票调度应用（查余票/买票/退票/调座/上座率统计）；完成春运高并发订单下“线段树 vs 暴力数组”时空性能对比。
+- **核心技术要求**：基于 **C++ 模板类（STL 框架）** 设计并实现线段树 ADT；落地高铁区间余票调度应用（查余票/买票/退票/调座/上座率统计）；完成春运高并发订单下“线段树 vs 暴力数组”时空性能对比。
 - **模块划分（与 A11 角色一致，25% 均摊）**：
-  - `member1_segtree_adt`（谢哲贤）：`template<typename T> class SegmentTree`，基于 `std::vector` 实现建树、单点修改、懒标记区间加减与区间 `sum/min/max` 查询。
+  - `member1_segtree_adt`（谢哲贤）：`template<typename T> class SegmentTree`，基于 `std::vector` 实现建树、单点修改、区间加减与 $O(\log n)$ 区间 `sum/min/max` 查询（无懒标记精简版）。
   - `member2_ticket_sys`（邓承毓）：`class TicketSystem`，封装高铁线路管理、区间余票查询、购票、退票、增减挂车厢调配与区段上座率统计。
   - `member3_io_bench`（邹国鹏）：`class TicketBenchTool`，负责线路与订单文件读写、春运随机订单流生成、暴力数组对照实现与多规模耗时对比评测。
   - `member4_ui_app`（何丞锐）：`class TicketUI`，负责 EasyX 铁路线路热力图（绿/黄/红余票状态）、选站买退票交互、性能对比柱状图与整组组装。
