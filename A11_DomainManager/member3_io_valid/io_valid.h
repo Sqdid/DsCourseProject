@@ -1,11 +1,11 @@
 #ifndef IO_VALID_H
 #define IO_VALID_H
 
-#include "DomainInfo.h"
-#include "Status.h"
-#include "TreeNode.h"
-#include "DomainTree.h"
-#include "DomainOperator.h"
+#include "../common/DomainInfo.h"
+#include "../common/Status.h"
+#include "../common/TreeNode.h"
+#include "../member1_tree/DomainTree.h"
+#include "../member2_query/DomainOperator.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cctype>
@@ -17,6 +17,7 @@ class DomainDataTool
     DomainInfo* pointer = nullptr;
     int domain_capacity = 0;
     void ensureCapacity(int need);//确保数组容量
+    int getCount(DomainTree &tree);//获取树中域名数量
     void releasePointer();
     int stringCmp(const char* a, const char* b) const;
     bool lessThan(const DomainInfo& x, const DomainInfo& y, int sortBy) const;

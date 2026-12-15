@@ -30,6 +30,15 @@ void DomainDataTool::ensureCapacity(int need)
     return;
 }
 
+int DomainDataTool::getCount(DomainTree &tree)
+{
+    int count = 0;
+    DomainInfo* tempPointer=new DomainInfo[1024];
+    tree.getAll(tempPointer, 1024, count);
+    delete[] tempPointer;
+    return count;
+}
+
 int DomainDataTool::stringCmp(const char* a, const char* b) const
 {
     while (*a && *b) 
@@ -74,8 +83,8 @@ void DomainDataTool::compareSpeed(DomainTree& tree, DomainOperator& oper, Domain
 {
     clock_t start, end;
     int count = 0;
-    ensureCapacity(1024);
-    tree.getAll(pointer, 1024, count);
+    ensureCapacity(getCount(tree));
+    tree.getAll(pointer, domain_capacity, count);
 
     start = clock();
     DomainInfo temp;

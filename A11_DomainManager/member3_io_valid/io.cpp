@@ -28,8 +28,8 @@ Status DomainDataTool::saveFile(const char* path, DomainTree& tree)
         return Status::ERR_NOT_FOUND;
     
     int count = 0;
-    ensureCapacity(1024);
-    tree.getAll(pointer, 1024, count);
+    ensureCapacity(getCount(tree));
+    tree.getAll(pointer, domain_capacity, count);
 
     for (int i = 0; i < count; ++i) 
     {
