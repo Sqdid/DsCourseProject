@@ -1,5 +1,5 @@
-#ifndef IO_VALID_H
-#define IO_VALID_H
+#ifndef DOMAINDATATOOL_H
+#define DOMAINDATATOOL_H
 
 #include "../common/DomainInfo.h"
 #include "../common/Status.h"
