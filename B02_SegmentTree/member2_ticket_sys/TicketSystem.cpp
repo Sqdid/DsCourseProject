@@ -159,9 +159,13 @@ State TicketSystem::getAllSegmentSeats(std::vector<int> &outSeats) {
     return State::OK;
 }
 
-State TicketSystem::getOrders(std::vector<OrderRecord> &outOrders) {
+State TicketSystem::getAll(std::vector<OrderRecord> &outOrders, SegmentTree &outSegmentTree, std::vector<std::string> &outStations, int &outCapacity) {
     outOrders=this->orders;
+    outCapacity=this->capacity;
+    outSegmentTree=this->segmentTree;
+    outStations=this->pos;
     return State::OK;
 }
+
 
 
