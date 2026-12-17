@@ -1,7 +1,7 @@
 # B02《线段树及其应用——高铁区间余票调度系统》基础接口规范
 
 > **协作原则**：
-> 1. **基于 C++17 STL 框架**（允许并推荐使用 `std::vector`、`std::string` 等标准容器与模板类）。
+> 1. **基于 C++17 STL 框架**（使用 `std::vector`、`std::string` 等标准容器）。
 > 2. **4 人 4 个独立 C++ 类**，25% 均摊：STL 线段树 ADT + 高铁区间余票业务 + 并发性能压测与 IO + EasyX 铁路热力图可视化。
 > 3. 每人只在自己目录写代码；`member1/2/3` 用纯标准 C++17（不引 EasyX），`member4` 负责 EasyX 界面组装。
 
@@ -43,17 +43,17 @@
 
 ## 二、各成员封装的类与核心接口（4 人 4 类）
 
-### Member 1（谢哲贤，组长）`member1_segtree_adt/` — `template<typename T> class SegmentTree`（STL 线段树 ADT）
+### Member 1（谢哲贤，组长）`member1_segtree_adt/` — `class SegmentTree`（基于 STL 的线段树 ADT）
 - **`private`**：基于 `std::vector` 的树节点数组（存 `sum`、`min`、`max`，**不使用懒标记**）、元素个数 `n`、内部递归 `build` / `pushUp` / `update` / `query`
 - **`public`**：
-  - `build(const std::vector<T>& initData)`：$O(n)$ 建树 → 返回 `State`
-  - `pointUpdate(int idx, T newVal)`：$O(\log n)$ 单点修改 → 返回 `State`
-  - `rangeAdd(int l, int r, T delta)`：区间 `[l, r]` 统一加/减（无懒标记，直接更新区间内各叶子并自底向上 `pushUp`）→ 返回 `State`
+  - `build(const std::vector<long long>& initData)`：$O(n)$ 建树 → 返回 `State`
+  - `pointUpdate(int idx, long long newVal)`：$O(\log n)$ 单点修改 → 返回 `State`
+  - `rangeAdd(int l, int r, long long delta)`：区间 `[l, r]` 统一加/减（无懒标记，直接更新区间内各叶子并自底向上 `pushUp`）→ 返回 `State`
   - `rangeQuery(int l, int r, RangeStats& outStats)`：$O(\log n)$ 一次查出区间总量、最小值、最大值 → 返回 `State`
   - `size()`：返回当前维护的区间段数
 
 ### Member 2（邓承毓）`member2_ticket_sys/` — `class TicketSystem`（高铁区间余票核心业务类）
-- **`private`**：持有 `SegmentTree<long long>`、站点名 `std::vector<std::string>`、初始座位数 `capacity`、历史订单列表 `std::vector<OrderRecord>`
+- **`private`**：持有 `SegmentTree`、站点名 `std::vector<std::string>`、初始座位数 `capacity`、历史订单列表 `std::vector<OrderRecord>`
 - **`public`**：
   - `initLine(const std::vector<std::string>& stations, int seats)`：初始化高铁线路与各区间初始余票 → 返回 `State`
   - `queryRemain(int from, int to, long long& outRemain)`：查 `[from, to - 1]` 最小余票（即最多可购张数）→ 返回 `State`
