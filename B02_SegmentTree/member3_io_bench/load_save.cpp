@@ -25,11 +25,20 @@ State TicketBenchTool::loadFromFile(const std::string& path, TicketSystem& sys)
 State TicketBenchTool::saveFile(const std::string& path, TicketSystem& system)
 {
     FILE *file = fopen(path.c_str(), "w");
+    SegmentTree segmentTree;
+    std::vector<std::string> stations;
+    int capacity;
+    std::vector<OrderRecord> record;
+    system.getAll(record,segmentTree,stations,capacity);
     if (!file) 
         return State::ERR_IO;
+    fprintf(file,"%d %d\n",stations.size(),capacity);
+    for(int i=0;i<stations.size();i++)
+    {
+        fprintf(file,"stations[i] ");
+    }
+    fprintf(file,"\n");
     
-
-
     fclose(file);
     return State::OK;
 }
@@ -44,7 +53,7 @@ State TicketBenchTool::saveStatsReport(const std::string& log, TicketSystem& sys
     std::vector<std::string> stations;
     int capacity;
     std::vector<OrderRecord> record;
-    sys.getAll(record,&segmentTree,stations,&capacity);
+    sys.getAll(record,segmentTree,stations,capacity);
     time_t now=time(nullptr);
     struct tm* t=localtime(&now);
     char ts[32];
