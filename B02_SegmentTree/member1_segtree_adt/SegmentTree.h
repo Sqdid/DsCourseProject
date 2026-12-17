@@ -8,7 +8,7 @@ class SegmentTree
     private:
         std::vector<RangeStats>segTree;
         int num=0;
-        void buildTree(int index,int left,int right,std::vector<RangeStats>initDatas);//build私有递归函数
+        void buildTree(int index,int left,int right,std::vector<int>initDatas);//build私有递归函数
     public:
         SegmentTree()=default;
         ~SegmentTree()=default;

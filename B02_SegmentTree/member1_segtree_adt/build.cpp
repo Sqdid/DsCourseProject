@@ -4,6 +4,7 @@ void SegmentTree::buildTree(int index,int left,int right,std::vector<RangeStats>
 {
     if(left==right)
     {
-        segTree[index].
+        segTree[index].sumVal=initDatas[left].maxVal;
+        seg
     }
 }
