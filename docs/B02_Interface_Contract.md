@@ -9,14 +9,14 @@
 
 ## 一、公共约定（`common/`，组长维护）
 
-### 1. 统一返回码：`enum B02Status`（`common/B02Status.h`）
+### 1. 统一返回码：`enum State`（`common/State.h`）
 - `OK`：成功
 - `ERR_RANGE`：站点编号或区间越界（要求 $0 \le l \le r < n$）
 - `ERR_NO_TICKET`：余票不足，无法购票
 - `ERR_INVALID`：参数非法（如票数 $\le 0$、起点 $\ge$ 终点）
 - `ERR_IO`：文件读写失败
 
-### 2. 公共结构体（`common/B02Types.h`）
+### 2. 公共结构体（`common/Types.h`）
 - **`struct RangeStats`**（区间统计结果）：
   - `sumVal`（`long long`）：区间总量
   - `minVal`（`long long`）：区间最小值
@@ -46,28 +46,28 @@
 ### Member 1（谢哲贤，组长）`member1_segtree_adt/` — `template<typename T> class SegmentTree`（STL 线段树 ADT）
 - **`private`**：基于 `std::vector` 的树节点数组（存 `sum`、`min`、`max`，**不使用懒标记**）、元素个数 `n`、内部递归 `build` / `pushUp` / `update` / `query`
 - **`public`**：
-  - `build(const std::vector<T>& initData)`：$O(n)$ 建树 → 返回 `B02Status`
-  - `pointUpdate(int idx, T newVal)`：$O(\log n)$ 单点修改 → 返回 `B02Status`
-  - `rangeAdd(int l, int r, T delta)`：区间 `[l, r]` 统一加/减（无懒标记，直接更新区间内各叶子并自底向上 `pushUp`）→ 返回 `B02Status`
-  - `rangeQuery(int l, int r, RangeStats& outStats)`：$O(\log n)$ 一次查出区间总量、最小值、最大值 → 返回 `B02Status`
+  - `build(const std::vector<T>& initData)`：$O(n)$ 建树 → 返回 `State`
+  - `pointUpdate(int idx, T newVal)`：$O(\log n)$ 单点修改 → 返回 `State`
+  - `rangeAdd(int l, int r, T delta)`：区间 `[l, r]` 统一加/减（无懒标记，直接更新区间内各叶子并自底向上 `pushUp`）→ 返回 `State`
+  - `rangeQuery(int l, int r, RangeStats& outStats)`：$O(\log n)$ 一次查出区间总量、最小值、最大值 → 返回 `State`
   - `size()`：返回当前维护的区间段数
 
 ### Member 2（邓承毓）`member2_ticket_sys/` — `class TicketSystem`（高铁区间余票核心业务类）
 - **`private`**：持有 `SegmentTree<long long>`、站点名 `std::vector<std::string>`、初始座位数 `capacity`、历史订单列表 `std::vector<OrderRecord>`
 - **`public`**：
-  - `initLine(const std::vector<std::string>& stations, int seats)`：初始化高铁线路与各区间初始余票 → 返回 `B02Status`
-  - `queryRemain(int from, int to, long long& outRemain)`：查 `[from, to - 1]` 最小余票（即最多可购张数）→ 返回 `B02Status`
-  - `buyTicket(int from, int to, int count)`：先查余票是否足够，足够则区间 `-count` 并记订单 → 返回 `B02Status`
-  - `refundTicket(int from, int to, int count)`：区间 `+count`（不超过上限）并记订单 → 返回 `B02Status`
-  - `adjustCapacity(int delta)`：临时加挂/缩编车厢（全线区间统一加减座位数）→ 返回 `B02Status`
+  - `initLine(const std::vector<std::string>& stations, int seats)`：初始化高铁线路与各区间初始余票 → 返回 `State`
+  - `queryRemain(int from, int to, long long& outRemain)`：查 `[from, to - 1]` 最小余票（即最多可购张数）→ 返回 `State`
+  - `buyTicket(int from, int to, int count)`：先查余票是否足够，足够则区间 `-count` 并记订单 → 返回 `State`
+  - `refundTicket(int from, int to, int count)`：区间 `+count`（不超过上限）并记订单 → 返回 `State`
+  - `adjustCapacity(int delta)`：临时加挂/缩编车厢（全线区间统一加减座位数）→ 返回 `State`
   - `getSectionStats(int from, int to, RangeStats& outStats, double& outLoadRate)`：查询某区段最小/最大/总余票与平均上座率
   - `getAllSegmentSeats(std::vector<long long>& outSeats)`：导出每一相邻区间的当前余票（供 EasyX 画铁轨热力图）
 
 ### Member 3（邹国鹏）`member3_io_bench/` — `class TicketBenchTool`（数据 IO、并发模拟与性能对比类）
 - **`private`**：暴力数组对照组实现（供同条件测速与正确性对拍）
 - **`public`**：
-  - `loadFromFile(const std::string& path, TicketSystem& sys)`：从文本加载线路并批量执行订单 → 返回 `B02Status`
-  - `saveStatsReport(const std::string& path, const TicketSystem& sys, const BenchResult& bench)`：保存运行统计与压测报告 → 返回 `B02Status`
+  - `loadFromFile(const std::string& path, TicketSystem& sys)`：从文本加载线路并批量执行订单 → 返回 `State`
+  - `saveStatsReport(const std::string& path, const TicketSystem& sys, const BenchResult& bench)`：保存运行统计与压测报告 → 返回 `State`
   - `generateRandomOrders(int stationCount, int orderCount, std::vector<OrderRecord>& outOrders)`：随机生成春运模拟购票/退票流
   - `runBenchmark(int stationCount, int seats, int opCount, BenchResult& outResult)`：在相同随机操作流下对比**线段树 vs 暴力数组**耗时并校验结果一致
 
