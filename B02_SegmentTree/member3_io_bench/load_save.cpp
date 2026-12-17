@@ -35,10 +35,10 @@ State TicketBenchTool::saveFile(const std::string& path, TicketSystem& system)
     fprintf(file,"%d %d\n",stations.size(),capacity);
     for(int i=0;i<stations.size();i++)
     {
-        fprintf(file,"stations[i] ");
+        fprintf(file,"%s ",stations[i]);
     }
     fprintf(file,"\n");
-    
+
     fclose(file);
     return State::OK;
 }
