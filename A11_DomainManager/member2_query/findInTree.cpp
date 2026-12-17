@@ -7,6 +7,7 @@ Status DomainOperator::findInTree(DomainTree& tree,const char* fullDomain,Domain
     if (n==nullptr||!n->isValid) {
         return Status::ERR_NOT_FOUND;
     }
+    n->info.hitCount++;
     outInfo=n->info;
     return Status::OK;
 }
