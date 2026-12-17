@@ -1,14 +1,14 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "../common/state.h"
+#include "../common/State.h"
 #include "../common/Type.h"
 #include "../member1_segtree_adt/SegmentTree.h"
 class TicketSystem {
     private:
     SegmentTree segmentTree;
     std::vector<std::string> pos;
-    int capacity;
+    int capacity=0;
     std::vector<OrderRecord> orders;
     public:
     TicketSystem();
@@ -20,4 +20,5 @@ class TicketSystem {
     State adjustCapacity(int delta);//全线统一增减座位
     State getSectionStats(int from, int to, RangeStats& outStats, double& outLoadRate);//区间查询
     State getAllSegmentSeats(std::vector<int>& outSeats);//导出相邻区间余票
+    State getOrders(std::vector<OrderRecord>& outOrders);
 };
