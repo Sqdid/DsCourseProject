@@ -2,9 +2,9 @@
 
 struct RangeStats//车站区间统计
 {
-    long long sumVal;//票数之和
-    long long minVal;//最小票数
-    long long maxVal;//最大票数
+    int sumVal;//票数之和
+    int minVal;//最小票数
+    int maxVal;//最大票数
 };
 
 struct OrderRecord//订单记录
