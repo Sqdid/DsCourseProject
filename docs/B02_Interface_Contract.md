@@ -18,9 +18,9 @@
 
 ### 2. 公共结构体（`common/Types.h`）
 - **`struct RangeStats`**（区间统计结果）：
-  - `sumVal`（`long long`）：区间总量
-  - `minVal`（`long long`）：区间最小值
-  - `maxVal`（`long long`）：区间最大值
+  - `sumVal`（`int`）：区间总量
+  - `minVal`（`int`）：区间最小值
+  - `maxVal`（`int`）：区间最大值
 - **`struct OrderRecord`**（购票/退票订单）：
   - `orderId`（`int`）：订单编号
   - `fromStation`（`int`）：起点站下标
@@ -46,9 +46,9 @@
 ### Member 1（谢哲贤，组长）`member1_segtree_adt/` — `class SegmentTree`（基于 STL 的线段树 ADT）
 - **`private`**：基于 `std::vector` 的树节点数组（存 `sum`、`min`、`max`，**不使用懒标记**）、元素个数 `n`、内部递归 `build` / `pushUp` / `update` / `query`
 - **`public`**：
-  - `build(const std::vector<long long>& initData)`：$O(n)$ 建树 → 返回 `State`
-  - `pointUpdate(int idx, long long newVal)`：$O(\log n)$ 单点修改 → 返回 `State`
-  - `rangeAdd(int l, int r, long long delta)`：区间 `[l, r]` 统一加/减（无懒标记，直接更新区间内各叶子并自底向上 `pushUp`）→ 返回 `State`
+  - `build(const std::vector<int>& initData)`：$O(n)$ 建树 → 返回 `State`
+  - `pointUpdate(int idx, int newVal)`：$O(\log n)$ 单点修改 → 返回 `State`
+  - `rangeAdd(int l, int r, int delta)`：区间 `[l, r]` 统一加/减（无懒标记，直接更新区间内各叶子并自底向上 `pushUp`）→ 返回 `State`
   - `rangeQuery(int l, int r, RangeStats& outStats)`：$O(\log n)$ 一次查出区间总量、最小值、最大值 → 返回 `State`
   - `size()`：返回当前维护的区间段数
 
@@ -56,12 +56,12 @@
 - **`private`**：持有 `SegmentTree`、站点名 `std::vector<std::string>`、初始座位数 `capacity`、历史订单列表 `std::vector<OrderRecord>`
 - **`public`**：
   - `initLine(const std::vector<std::string>& stations, int seats)`：初始化高铁线路与各区间初始余票 → 返回 `State`
-  - `queryRemain(int from, int to, long long& outRemain)`：查 `[from, to - 1]` 最小余票（即最多可购张数）→ 返回 `State`
+  - `queryRemain(int from, int to, int& outRemain)`：查 `[from, to - 1]` 最小余票（即最多可购张数）→ 返回 `State`
   - `buyTicket(int from, int to, int count)`：先查余票是否足够，足够则区间 `-count` 并记订单 → 返回 `State`
   - `refundTicket(int from, int to, int count)`：区间 `+count`（不超过上限）并记订单 → 返回 `State`
   - `adjustCapacity(int delta)`：临时加挂/缩编车厢（全线区间统一加减座位数）→ 返回 `State`
   - `getSectionStats(int from, int to, RangeStats& outStats, double& outLoadRate)`：查询某区段最小/最大/总余票与平均上座率
-  - `getAllSegmentSeats(std::vector<long long>& outSeats)`：导出每一相邻区间的当前余票（供 EasyX 画铁轨热力图）
+  - `getAllSegmentSeats(std::vector<int>& outSeats)`：导出每一相邻区间的当前余票（供 EasyX 画铁轨热力图）
 
 ### Member 3（邹国鹏）`member3_io_bench/` — `class TicketBenchTool`（数据 IO、并发模拟与性能对比类）
 - **`private`**：暴力数组对照组实现（供同条件测速与正确性对拍）
