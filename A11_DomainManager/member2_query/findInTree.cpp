@@ -35,23 +35,38 @@ Status DomainOperator::removeDomain(DomainTree& tree,const char* fullDomain) {
     }
     auto seg=new char [maxCap][256];
     splitDomain(fullDomain,seg,maxCap,setNum);
+    if (setNum<=0) {
+        delete [] seg;
+        return Status::ERR_NOT_FOUND;
+    }
+    TreeNode** path=new TreeNode*[maxCap];
+    path[0]=root;
     for (int i=0;i<setNum-1;i++) {
-        root=find(seg[i],root);
+        path[i+1]=find(seg[i],path[i]);
+        if (path[i+1]==nullptr) {
+            delete [] path;
+            delete [] seg;
+            return Status::ERR_NOT_FOUND;
+        }
     }
     bool found=false;
-    if (setNum<=0) {
-        return Status::ERR_NOT_FOUND;
+    found=removeChildTree(path[setNum-1],seg[setNum-1]);
+    if (found) {
+        for (int i=setNum-1;i>0;i--) {
+            if (path[i]->isValid||path[i]->firstChild != nullptr) {
+                break;
+            }
+            removeChildTree(path[i-1],seg[i-1]);
+        }
     }
-    found=removeChildTree(root,seg[setNum-1]);
-    if (found==false) {
-        return Status::ERR_NOT_FOUND;
-    }
-    return Status::OK;
+    delete [] path;
+    delete [] seg;
+    return found ? Status::OK:Status::ERR_NOT_FOUND;
 }
 
 Status DomainOperator::getStats(DomainTree &tree, int &outTotal, int &outHeight) {
     TreeNode* root=tree.getRoot();
-    outTotal=1;
+    outTotal=0;
     outHeight=1;
     if (root==nullptr) {
         return Status::ERR_NOT_FOUND;
