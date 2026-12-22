@@ -6,13 +6,13 @@
 class SegmentTree
 {
     private:
-        std::vector<RangeStats>segTree;
+        std::vector<RangeStats>segTree;//使用vector存储线段树（默认n*4个节点，形成完全二叉树）
         int num=0;
         void buildTree(int index,int left,int right,const std::vector<int>&initDatas);//build私有递归函数
         void pushUp(int treeIndex);//回溯建树
         void updatePoint(int treeIndex,int left,int right,int index,int newVal);//pointUpdate私有递归函数
         void addRange(int treeIndex,int left,int right,int targrtLeft,int targetRight,int addVal);//rangeAdd私有递归函数
-        RangeStats queryRange(int treeIndex,int left,int right,int targetLeft,int targetRight);
+        RangeStats queryRange(int treeIndex,int left,int right,int targetLeft,int targetRight);//区间搜索私有函数
     public:
         SegmentTree()=default;
         ~SegmentTree()=default;

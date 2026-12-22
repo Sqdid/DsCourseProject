@@ -5,9 +5,9 @@ class DomainTree
 {
     private:
     TreeNode* root;
-    void destroyTree(TreeNode*root);
-    void getInfo(TreeNode*root,DomainInfo*outArr,int&maxCap,int&outCount);
-    Status insert(TreeNode*parent,const DomainInfo&info,char seg[][256],int segNum,int depth);
+    void destroyTree(TreeNode*root);//析构函数私有函数，递归地删除兄弟孩子树
+    void getInfo(TreeNode*root,DomainInfo*outArr,int&maxCap,int&outCount);//getAll函数私有递归查询函数
+    Status insert(TreeNode*parent,const DomainInfo&info,char seg[][256],int segNum,int depth);//insertDomain私有递归插入函数
     public:
     DomainTree();
     ~DomainTree();
