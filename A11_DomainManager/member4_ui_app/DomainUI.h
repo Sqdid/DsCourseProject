@@ -1,5 +1,4 @@
 #pragma once
-#include <windows.h>
 #include "../common/DomainInfo.h"
 #include "../common/Status.h"
 #include "../common/TreeNode.h"
@@ -8,11 +7,15 @@
 #include "../member2_query/DomainOperator.h"
 #include "../member3_io_valid/DomainDataTool.h"
 
-class DomainUI {
+class DomainUI
+{
 private:
     DomainTree tree;
     DomainOperator oper;
     DomainDataTool tool;
+
+    void printMenu();
+    void showTree();
 
 public:
     void run();
