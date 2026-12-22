@@ -17,17 +17,17 @@
 class TicketBenchTool
 {
     private:
-    std::vector<TicketSystem> ticketSystem;
+    std::vector<TicketSystem> ticketSystem;   
     void releasePointer(); 
     public:
     TicketBenchTool() : ticketSystem() {}
     ~TicketBenchTool() { releasePointer(); }
+    void addSystem(TicketSystem system);
     State loadFromFile(const std::string& path, TicketSystem& sys);
     State saveFile(const std::string& path, TicketSystem& system);
     State generateRandomOrders(int stationCount, int orderCount, std::vector<OrderRecord>& outOrders);
     State saveStatsReport(const std::string& path, TicketSystem& sys, const BenchResult& bench);
     void runBenchmark(int stationCount, int seats, int opCount, BenchResult& outResult);
 };
-
 
 #endif

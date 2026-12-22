@@ -5,10 +5,10 @@ State TicketBenchTool::loadFromFile(const std::string& path, TicketSystem& sys)
     FILE *file = fopen(path.c_str(), "r");
     if (!file) 
         return State::ERR_IO;
-    char cline[1024];
+    char line[1024];
     int stationCount,seats;
-    fgets(cline, sizeof(cline), file);
-    sscanf(cline, "%d %d",stationCount,seats);
+    fgets(line, sizeof(line), file);
+    sscanf(line, "%d %d",stationCount,seats);
     std::vector<std::string> stations;
     std::string singalstation;
     for(int i=0;i<stationCount;i++)
@@ -17,7 +17,38 @@ State TicketBenchTool::loadFromFile(const std::string& path, TicketSystem& sys)
         stations.push_back(singalstation);
     }
     sys.initLine(stations,seats);
-
+    std::string type,start,end;
+    int ticketCount,istart,iend,ticketRemain;
+    while (fgets(line, sizeof(line), file)) 
+    {
+        if (sscanf(line, "%s %s %s %d", type, start, end, ticketCount) == 4) 
+        {
+            for(int i=0;i<stations.size();i++)
+            {
+                if(start==stations[i])
+                    istart=i;
+                if(end==stations[i])
+                    iend=i;
+            }
+            if(type=="BUY")
+                sys.buyTicket(istart,iend,ticketCount);
+            if(type=="REFUND")
+                sys.refundTicket(istart,iend,ticketCount);
+        }
+        else if (sscanf(line, "%s %s %s", type, start, end) == 3) 
+        {
+            for(int i=0;i<stations.size();i++)
+            {
+                if(start==stations[i])
+                    istart=i;
+                if(end==stations[i])
+                    iend=i;
+            }
+            if(type=="QUERY")
+                sys.queryRemain(istart,iend,ticketRemain);
+        }
+    }
+    addSystem(sys);
     fclose(file);
     return State::OK;
 }
@@ -28,8 +59,8 @@ State TicketBenchTool::saveFile(const std::string& path, TicketSystem& system)
     SegmentTree segmentTree;
     std::vector<std::string> stations;
     int capacity;
-    std::vector<OrderRecord> record;
-    system.getAll(record,segmentTree,stations,capacity);
+    std::vector<OrderRecord> order;
+    system.getAll(order,segmentTree,stations,capacity);
     if (!file) 
         return State::ERR_IO;
     fprintf(file,"%d %d\n",stations.size(),capacity);
@@ -38,7 +69,14 @@ State TicketBenchTool::saveFile(const std::string& path, TicketSystem& system)
         fprintf(file,"%s ",stations[i]);
     }
     fprintf(file,"\n");
-
+    int orderCount=order.size();
+    for(int i=0;i<orderCount;i++)
+    {
+        if(order[i].type==0)
+            fprintf(file,"REFUND %s %s %d\n",stations[order[i].fromStation],stations[order[i].toStation],order[i].count);
+        if(order[i].type==1)
+            fprintf(file,"BUY %s %s %d\n",stations[order[i].fromStation],stations[order[i].toStation],order[i].count);
+    }
     fclose(file);
     return State::OK;
 }
