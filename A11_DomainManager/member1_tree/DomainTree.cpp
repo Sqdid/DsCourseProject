@@ -1,7 +1,7 @@
 #include"DomainTree.h"
 #include"DomainTree.h"
 
-DomainTree:: DomainTree()
+DomainTree:: DomainTree()//域名树构造函数
 {
     root=new TreeNode;
     root->isValid=false;
@@ -11,7 +11,7 @@ DomainTree:: DomainTree()
     root->nextSibling=nullptr;
 }
 
-DomainTree:: ~DomainTree()
+DomainTree:: ~DomainTree()//域名树析构函数
 {
     destroyTree(root);
 }
