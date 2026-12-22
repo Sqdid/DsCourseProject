@@ -2,7 +2,6 @@
 
 int main()
 {
-    DomainUI ui;
-    ui.run();
+    run();
     return 0;
 }

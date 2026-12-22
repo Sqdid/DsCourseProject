@@ -24,7 +24,7 @@ State SegmentTree::build(const std::vector<int>&initDatas)
         return ERR_INVALID;
     }
     num=initDatas.size();
-    segTree.assign(4*num,{0,0,0});
+    segTree.assign(4*num,{0,0,0});//给所有节点初始化为0
     int rootIndex=1;
     int left=0;
     int right=num-1;

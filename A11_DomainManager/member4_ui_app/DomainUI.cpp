@@ -8,7 +8,7 @@ using namespace std;
 
 #define MAX_N 512
 
-static void toLower(char* s)
+void toLower(char* s)
 {
     for (int i = 0; s[i]; i++)
     {
@@ -17,7 +17,7 @@ static void toLower(char* s)
     }
 }
 
-static const char* statusMsg(Status s)
+const char* statusMsg(Status s)
 {
     if (s == OK) return "操作成功";
     if (s == ERR_INVALID) return "域名或 IP 格式非法";
@@ -26,7 +26,7 @@ static const char* statusMsg(Status s)
     return "文件读写失败";
 }
 
-void DomainUI::printMenu()
+void printMenu()
 {
     cout << "\n========== 互联网域名信息管理系统 ==========\n";
     cout << " 1. 显示全部域名      2. 查询域名\n";
@@ -40,10 +40,14 @@ void DomainUI::printMenu()
     cout << "请输入选项：";
 }
 
-void DomainUI::run()
+void run()
 {
     system("chcp 65001 > nul");
     srand((unsigned)time(NULL));
+
+    DomainTree tree;
+    DomainOperator oper;
+    DomainDataTool tool;
     tool.loadFile("domains.txt", tree);
 
     int choice = -1;
