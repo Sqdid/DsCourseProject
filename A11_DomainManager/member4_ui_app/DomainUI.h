@@ -5,15 +5,7 @@
 #include "../member2_query/DomainOperator.h"
 #include "../member3_io_valid/DomainDataTool.h"
 
-class DomainUI
-{
-private:
-    DomainTree tree;
-    DomainOperator oper;
-    DomainDataTool tool;
-
-    void printMenu();
-
-public:
-    void run();
-};
+void toLower(char* s);
+const char* statusMsg(Status s);
+void printMenu();
+void run();
