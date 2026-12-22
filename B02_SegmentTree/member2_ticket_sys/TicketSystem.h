@@ -20,5 +20,5 @@ class TicketSystem {
     State adjustCapacity(int delta);//全线统一增减座位
     State getSectionStats(int from, int to, RangeStats& outStats, double& outLoadRate);//区间查询
     State getAllSegmentSeats(std::vector<int>& outSeats);//导出相邻区间余票
-    State getOrders(std::vector<OrderRecord>& outOrders);
+    State getAll(std::vector<OrderRecord>& outOrders,SegmentTree& outSegmentTree,std::vector<std::string>& outStations,int &outCapacity);
 };
