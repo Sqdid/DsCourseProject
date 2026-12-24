@@ -27,7 +27,7 @@ class TicketBenchTool
     State saveFile(const std::string& path, TicketSystem& system);
     State generateRandomOrders(int stationCount, int orderCount, std::vector<OrderRecord>& outOrders);
     State saveStatsReport(const std::string& path, TicketSystem& sys, const BenchResult& bench);
-    void runBenchmark(int stationCount, int seats, int opCount, BenchResult& outResult);
+    State runBenchmark(int stationCount, int seats, int opCount, BenchResult& outResult);
 };
 
 #endif
