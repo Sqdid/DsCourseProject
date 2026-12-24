@@ -19,7 +19,6 @@ State TicketBenchTool::generateRandomOrders(int stationCount, int orderCount, st
     srand(static_cast<unsigned int>(time(nullptr)));
     OrderRecord newRecord;
     std::vector<OrderRecord>().swap(outOrders);
-    outOrders.resize(orderCount);
     for(int i=0;i<orderCount;i++)
     {
         newRecord.orderId=i+1;

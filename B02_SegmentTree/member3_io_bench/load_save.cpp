@@ -110,9 +110,9 @@ State TicketBenchTool::saveStatsReport(const std::string& log, TicketSystem& sys
     for(int i=0;i<record.size();i++)
     {
         if(record[i].type)
-            fprintf(file,"BUY:\n编号:%d\n始发站:%s\n终点站:%s\n票数:%d\n",record[i].orderId,stations[record[i].fromStation],stations[record[i].toStation],record[i].count);
+            fprintf(file,"BUY:\n编号:%d\n始发站:%s\n终点站:%s\n票数:%d\n",record[i].orderId,stations[record[i].fromStation].c_str(),stations[record[i].toStation].c_str(),record[i].count);
         else
-            fprintf(file,"REFUND:\n编号:%d\n始发站:%s\n终点站:%s\n票数:%d\n",record[i].orderId,stations[record[i].fromStation],stations[record[i].toStation],record[i].count);
+            fprintf(file,"REFUND:\n编号:%d\n始发站:%s\n终点站:%s\n票数:%d\n",record[i].orderId,stations[record[i].fromStation].c_str(),stations[record[i].toStation].c_str(),record[i].count);
     }
     fprintf(file,"[BenchResult]\n");
     fprintf(file,"站点数:%d\n操作数量:%d\n线段树操作耗时:%lf\n暴力操作耗时:%lf\n\n",bench.stationCount,bench.opCount,bench.segTreeMs,bench.bruteForceMs);
