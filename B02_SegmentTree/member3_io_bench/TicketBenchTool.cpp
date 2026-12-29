@@ -74,7 +74,6 @@ State TicketBenchTool::runBenchmark(int stationCount, int seats, int opCount, Be
                 {
                     if(outOrders[i].count>ticketArr[j])
                     {
-                        printf("票数不足\n");
                         continue;
                     }
                     else
