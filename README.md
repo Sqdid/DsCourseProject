@@ -1,145 +1,146 @@
 # 数据结构课程设计（B131000920）
 
-本仓库为《数据结构课程设计》4 人小组协作仓库，包含 **A11（互联网域名信息管理系统）** 与 **B02（线段树及其应用）** 两个独立课题的工程架构、模块源码、个人独立验收测试程序、测试数据集及课程设计文档。
-
-- **仓库地址**：`https://github.com/liarr23/DsCourseProject.git`
-- **验收与提交节点**：2026 年 12 月 31 日 14:00–14:30（最终验收与材料打包提交）
-
----
-
-## 一、小组成员与基本信息
-
-> 请在开题确认后填写实际信息，并同步更新至两题的《任务分工表》。
-
-| 成员编号 | 姓名 | 学号 | GitHub ID | A11 负责模块 | B02 负责模块 | 综合工作量比例 |
-| :---: | :---: | :---: | :---: | :--- | :--- | :---: |
-| member 1 （组长） | 谢哲贤 | 20254527 | 待填写 | 建树、插入、分类与遍历导出 | 基于 STL 的线段树 ADT（`SegmentTree`） | 25% |
-| member 2 | 邓承毓 | 20251345 | 待填写 | 删除、修改、树内查找与统计 | 高铁区间余票核心业务（`TicketSystem`） | 25% |
-| member 3 | 邹国鹏 | 20253589 | 待填写 | 排序、折半优化查询与输入校验 | 数据 IO、并发模拟与性能压测（`TicketBenchTool`） | 25% |
-| Member 4 | 何丞锐 | 20251302 | 待填写 | EasyX 交互界面、绘图与集成 | EasyX 铁路热力图与整组集成（`TicketUI`） | 25% |
-
----
-
-## 二、仓库目录结构规范
-
-为满足课程**“每人代码存放于独立目录、支持独立编译调试与个人独立验收、最终整组组装集成”**的要求，仓库采用按课题与按成员隔离的目录布局：
+## 1. 文件构成
 
 ```text
-DsCourseProject/
-├── .gitignore                  # 忽略编译中间文件、IDE缓存、Office临时文件及无用库文件
-├── README.md                   # 项目总览、协作规范与构建验收说明（本文件）
-├── docs/                       # 工程文档：接口契约说明书、测试用例清单、分工表、报告与PPT素材
-│
-├── A11_DomainManager/          # 【A11】互联网域名信息管理系统（C++ 类实现）
-│   ├── common/                 # 公共契约目录（数据类型、错误码约定，由组长统一维护）
-│   ├── data/                   # 标准测试集（正常样例、非法输入样例、万级压测样例）
-│   ├── member1_tree/           # 成员1专属目录：核心模块 + 个人独立验收程序
-│   ├── member2_query/          # 成员2专属目录：核心模块 + 个人独立验收程序
-│   ├── member3_io_valid/       # 成员3专属目录：核心模块 + 个人独立验收程序
-│   ├── member4_ui_app/         # 成员4专属目录：界面可视化 + 整组主程序组装入口
-│   └── ...                     # 工程构建配置文件（如 CMakeLists.txt / .sln，待定）
-│
-└── B02_SegmentTree/            # 【B02】线段树及其应用——高铁区间余票调度系统（STL 模板类）
-    ├── common/                 # 公共契约目录（状态码、订单/统计/压测结构，组长统一维护）
-    ├── data/                   # 标准测试集（高铁线路与模拟购票订单样本）
-    ├── member1_segtree_adt/    # 谢哲贤专属目录：STL 线段树 ADT + 个人独立验收程序
-    ├── member2_ticket_sys/     # 邓承毓专属目录：高铁区间余票核心业务 + 个人独立验收程序
-    ├── member3_io_bench/       # 邹国鹏专属目录：数据 IO、并发模拟与性能压测 + 个人独立验收程序
-    ├── member4_ui_app/         # 何丞锐专属目录：EasyX 铁路热力图可视化 + 整组主程序入口
-    └── ...                     # 工程构建配置文件（CMakeLists.txt）
+CourseProject/
+├── README.md
+├── docs/                       # 接口及开发文档
+├── A11_DomainManager/          # A11：互联网域名信息管理系统
+│   ├── common/                 # 公共数据类型、自定义字符串及域名拆分
+│   ├── member1_tree/           # DomainTree：域名树的构建、插入与遍历
+│   ├── member2_query/          # DomainOperator：查询、修改、删除与统计
+│   ├── member3_io_valid/       # DomainDataTool：校验、文件读写、排序与查找
+│   └── member4_ui_app/         # DomainUI：EasyX 界面与程序入口
+│       ├── DomainUI.h
+│       ├── DomainUI.cpp
+│       ├── main.cpp
+│       └── domains.txt         # 域名数据文件
+└── B02_SegmentTree/            # B02：线段树及其应用
+    ├── common/                 # 公共状态码、区间统计、订单及压测数据类型
+    ├── member1_segtree_adt/    # SegmentTree：带懒标记的线段树 ADT
+    │   ├── SegmentTree.h
+    │   ├── build.cpp
+    │   ├── pointUpdate.cpp
+    │   ├── pushUp.cpp
+    │   ├── rangeAdd.cpp
+    │   ├── rangeQuery.cpp
+    │   ├── size.cpp
+    │   └── test_b02_m1.cpp     # 线段树控制台测试入口
+    ├── member2_ticket_sys/     # TicketSystem：高铁区间余票管理
+    ├── member3_io_bench/       # TicketBenchTool：文件读写及性能测试
+    └── member4_ui_app/         # TicketUI：EasyX 界面与程序入口
+        ├── TicketUI.h
+        ├── TicketUI.cpp
+        ├── main.cpp
+        ├── line.txt            # 线路及初始订单数据文件
+        ├── report.txt          # 统计报告
+        └── temp_stub.cpp       # 临时替代实现（整组编译时不参与）
 ```
 
-### 目录使用硬性规定
-1. **代码隔离原则**：每位成员的业务源码与**个人独立验收测试程序**必须全部放在自己的 `memberX_*` 目录下，不得随意修改其他成员目录中的文件。
-2. **个人验收完整性**：每个 `memberX_*` 目录都必须包含可脱离整组独立编译运行的测试程序，用于答辩时的 **10 分钟个人程序验收**。
-3. **契约只读原则**：`common/` 中的公共类型、接口签名与错误码由全组评审冻结后由组长统一维护，未经群内同步禁止私自修改。
+## 2. 编译环境
 
----
+- Windows + MSYS2 UCRT64 / MinGW-w64（`g++`）
+- C++17
+- 图形界面程序需要与 MinGW-w64 架构匹配的 EasyX 库（`graphics.h`、`libeasyxw.a`）；控制台测试不需要 EasyX。
 
-## 三、课题设计与模块分工总览
+以下命令均使用 **PowerShell**，从仓库根目录执行。确保 `g++` 已加入 PATH，且 EasyX 头文件和库已配置到编译器的搜索路径；若安装在其他目录，在编译命令中添加对应的 `-I` 和 `-L` 参数。
 
-### 1. A11：互联网域名信息管理系统
-- **核心技术要求**：使用 C++ 手写**树的孩子兄弟链表**（**禁用 STL 容器**，采用结构体数组与手写算法）；支持随机、文件、人工三种输入；实现创建、分类、插入、删除、修改、查询、统计、排序与折半优化查询及性能对比。
-- **模块划分（4 人 25% 均摊）**：
-  - `member1_tree`（谢哲贤）：孩子兄弟链表建树/销毁、域名拆分与插入、按顶层域分类、先序遍历导出到结构体数组 `getAll`。
-  - `member2_query`（邓承毓）：孩子兄弟链表删除（摘链+子树释放）、修改属性、树内直接查找与基础统计（总数/顶层域/树高）。
-  - `member3_io_valid`（邹国鹏）：域名/IP 合法性校验、文件读写与随机生成、手写快速排序、折半查找（优化查询）及查速对比。
-  - `member4_ui_app`（何丞锐）：EasyX 交互界面、树形层级与统计图绘制及整组组装联调。
+## 3. A11 编译与运行
 
-### 2. B02：线段树及其应用（高铁区间余票调度系统）
-- **核心技术要求**：基于 **C++ 模板类（STL 框架）** 设计并实现线段树 ADT；落地高铁区间余票调度应用（查余票/买票/退票/调座/上座率统计）；完成春运高并发订单下“线段树 vs 暴力数组”时空性能对比。
-- **模块划分（与 A11 角色一致，25% 均摊）**：
-  - `member1_segtree_adt`（谢哲贤）：`class SegmentTree`，基于 `std::vector` 实现建树、单点修改、区间加减与 $O(\log n)$ 区间 `sum/min/max` 查询（无懒标记精简版）。
-  - `member2_ticket_sys`（邓承毓）：`class TicketSystem`，封装高铁线路管理、区间余票查询、购票、退票、增减挂车厢调配与区段上座率统计。
-  - `member3_io_bench`（邹国鹏）：`class TicketBenchTool`，负责线路与订单文件读写、春运随机订单流生成、暴力数组对照实现与多规模耗时对比评测。
-  - `member4_ui_app`（何丞锐）：`class TicketUI`，负责 EasyX 铁路线路热力图（绿/黄/红余票状态）、选站买退票交互、性能对比柱状图与整组组装。
+### 3.1 整组图形界面程序
 
----
+```powershell
+g++ -std=c++17 -O2 -DUNICODE -D_UNICODE `
+    A11_DomainManager/common/String.cpp `
+    A11_DomainManager/common/splitDomain.cpp `
+    A11_DomainManager/member1_tree/DomainTree.cpp `
+    A11_DomainManager/member1_tree/destoryTree.cpp `
+    A11_DomainManager/member1_tree/getAll.cpp `
+    A11_DomainManager/member1_tree/getRoot.cpp `
+    A11_DomainManager/member1_tree/insertDomain.cpp `
+    A11_DomainManager/member1_tree/listByTLD.cpp `
+    A11_DomainManager/member2_query/DomainOperator.cpp `
+    A11_DomainManager/member2_query/findInTree.cpp `
+    A11_DomainManager/member3_io_valid/checkDomain_checkIP.cpp `
+    A11_DomainManager/member3_io_valid/DomainDataTool.cpp `
+    A11_DomainManager/member3_io_valid/load_save.cpp `
+    A11_DomainManager/member3_io_valid/search_sort.cpp `
+    A11_DomainManager/member4_ui_app/DomainUI.cpp `
+    A11_DomainManager/member4_ui_app/main.cpp `
+    -o A11_DomainManager/member4_ui_app/a11_app.exe `
+    -leasyxw -lgdi32 -lcomdlg32 -lole32 -lmsimg32 -lwinmm
 
-## 四、Git 团队协作规范
+Push-Location A11_DomainManager/member4_ui_app
+.\a11_app.exe
+Pop-Location
+```
 
-### 1. 分支管理
-- `main`：主干稳定分支，仅在阶段联调通过后由组长从 `dev` 合并，**禁止直接向 `main` 推送**。
-- `dev`：全员日常开发与联调分支；因每人独占自己的 `memberX_*` 目录互不冲突，全员直接在 `dev` 上**先 `pull` 再 `push`** 即可（详见 `docs/Git_Workflow.md`）。
+从 `member4_ui_app` 运行，以便程序访问相对路径下的 `domains.txt`。
 
-### 2. 提交信息（Commit Message）规范
-采用简洁统一的前缀格式：
-- `feat(A11): 完成孩子兄弟链表节点删除与级联释放`
-- `fix(B02): 修复扫描线坐标离散化边界越界问题`
-- `test(A11): 补充非法域名与 IPv4 校验用例`
-- `docs: 更新接口契约说明书与任务分工表`
-- `chore: 配置 .gitignore 与构建脚本`
+### 3.2 域名树控制台测试（如本地存在 `test_m1.cpp`）
 
-### 3. 禁止提交的文件（`.gitignore` 必配）
-- 编译产物与中间文件（`build/`、`*.obj`、`*.o`、`*.exe`、`*.pdb`、`*.ilk` 等）
-- IDE 本地配置与缓存（`.vs/`、`.vscode/`、`.idea/`、`*.user`、`cmake-build-*/` 等）
-- Office 临时锁文件（`~$*`）
-- 体积庞大或无用的第三方库文件（课程要求明确禁止提交无用库文件）
+```powershell
+g++ -std=c++17 -O2 `
+    A11_DomainManager/common/String.cpp `
+    A11_DomainManager/common/splitDomain.cpp `
+    A11_DomainManager/member1_tree/DomainTree.cpp `
+    A11_DomainManager/member1_tree/destoryTree.cpp `
+    A11_DomainManager/member1_tree/getAll.cpp `
+    A11_DomainManager/member1_tree/getRoot.cpp `
+    A11_DomainManager/member1_tree/insertDomain.cpp `
+    A11_DomainManager/member1_tree/listByTLD.cpp `
+    A11_DomainManager/member2_query/DomainOperator.cpp `
+    A11_DomainManager/member2_query/findInTree.cpp `
+    A11_DomainManager/member1_tree/test_m1.cpp `
+    -o A11_DomainManager/member1_tree/test_m1.exe
 
----
+.\A11_DomainManager\member1_tree\test_m1.exe
+```
 
-## 五、开发环境与编译运行说明
+`test_m1.cpp` 目前由 `.gitignore` 忽略，因此仅在该文件存在于本地时使用此命令。
 
-- **编程语言与标准**：**纯标准 C++17**（跨 MSVC / GCC 兼容）
-- **统一构建方式**：**CMake**（同时支持 Visual Studio 与 MSYS2/MinGW + VS Code / CLion，不依赖单一 IDE 工程文件）
-- **界面框架**：**EasyX 图形库**（最终带界面的整组演示与打包以 **Visual Studio + 官方 EasyX for VS（x64）** 为基准环境，最稳定）
+## 4. B02 编译与运行
 
-### 跨编译器协作铁律（MinGW + MSVC 混编必守）
-1. **业务与界面彻底解耦**：Member 1 / 2 / 3 的核心模块及个人独立验收程序**严禁引入 `<graphics.h>`**，使用纯标准 C++17 编写，保证在 MinGW 和 MSVC 下均可在控制台独立编译运行。
-2. **禁止使用编译器私有特性**：
-   - 禁止 `#include <bits/stdc++.h>` 和变长数组 `int arr[n]`（GCC 允许但 MSVC 会编译报错）；
-   - 禁止使用 MSVC 私有函数（如 `scanf_s`、`strcpy_s`），统一使用标准 C++ 流与 `std::string` / STL 容器。
-3. **统一编码与字符集**：
-   - 全部源码与测试数据文件统一使用 **UTF-8** 编码（CMake 为 MSVC 统一开启 `/utf-8`）；
-   - 业务层接口统一使用标准 `std::string`，EasyX 字符显示适配集中在 `member4_ui_app` 内部处理，不向业务层泄漏宽字符或图形库类型。
-4. **双缓冲绘制**：`member4_ui_app` 仅消费下层接口导出的只读数据快照进行绘图，动画场景统一采用双缓冲防闪烁。
+### 4.1 整组图形界面程序
 
-### 1. 整组完整程序运行方式
-- **A11 整组程序**：在已安装 EasyX 的环境中通过 CMake 构建 `A11_DomainManager/` 整组目标并运行（推荐 VS 基准环境）。
-- **B02 整组程序**：在已安装 EasyX 的环境中通过 CMake 构建 `B02_SegmentTree/` 整组目标并运行（推荐 VS 基准环境）。
+```powershell
+g++ -std=c++17 -O2 -DUNICODE -D_UNICODE `
+    B02_SegmentTree/member1_segtree_adt/build.cpp `
+    B02_SegmentTree/member1_segtree_adt/pointUpdate.cpp `
+    B02_SegmentTree/member1_segtree_adt/pushUp.cpp `
+    B02_SegmentTree/member1_segtree_adt/rangeAdd.cpp `
+    B02_SegmentTree/member1_segtree_adt/rangeQuery.cpp `
+    B02_SegmentTree/member1_segtree_adt/size.cpp `
+    B02_SegmentTree/member2_ticket_sys/TicketSystem.cpp `
+    B02_SegmentTree/member3_io_bench/load_save.cpp `
+    B02_SegmentTree/member3_io_bench/TicketBenchTool.cpp `
+    B02_SegmentTree/member4_ui_app/TicketUI.cpp `
+    B02_SegmentTree/member4_ui_app/main.cpp `
+    -o B02_SegmentTree/member4_ui_app/b02_app.exe `
+    -leasyxw -lgdi32 -lcomdlg32 -lole32 -lmsimg32 -lwinmm
 
-### 2. 个人独立验收程序运行方式
-- 各成员在各自 `memberX_*/` 目录下提供独立的控制台验收测试入口，通过 CMake 独立目标编译运行（MinGW / MSVC 均可直接运行，不依赖 EasyX）。
+Push-Location B02_SegmentTree/member4_ui_app
+.\b02_app.exe
+Pop-Location
+```
 
----
+从 `member4_ui_app` 运行，以便程序加载 `line.txt` 并将报告写入 `report.txt`。整组程序使用 `member3_io_bench` 的正式实现，**不要同时编译 `temp_stub.cpp`**，否则会产生重复定义。
 
-## 六、开发里程碑（2026 年 12 月）
+### 4.2 线段树 ADT 控制台测试
 
-| 阶段 | 时间 | 核心目标 |
-| :--- | :--- | :--- |
-| **Phase 1：契约冻结** | 12/08 – 12/10 | 确认开发环境与界面方案；冻结 A11/B02 `common/` 接口契约与 `data/` 文件格式；完成成员角色认领。 |
-| **Phase 2：独立开发与单测** | 12/11 – 12/20 | 四人并行完成各自模块与**个人独立验收程序**；使用 Mock/样例数据跑通自测并合并至 `dev`。 |
-| **Phase 3：联调与性能压测** | 12/21 – 12/26 | 完成整组组装集成；跑通正常/边界/非法数据回归测试；产出 A11 与 B02 正式时空性能对比数据。 |
-| **Phase 4：报告、PPT与录屏** | 12/27 – 12/30 | 完成两份课程设计报告、两份分工表、6 分钟答辩 PPT、5–10 分钟录屏（<200MB）及模拟演练。 |
-| **最终验收与提交** | **12/31 14:00** | 核对全部提交物与命名规范，由组长统一打包提交。 |
+```powershell
+g++ -std=c++17 -O2 `
+    B02_SegmentTree/member1_segtree_adt/build.cpp `
+    B02_SegmentTree/member1_segtree_adt/pointUpdate.cpp `
+    B02_SegmentTree/member1_segtree_adt/pushUp.cpp `
+    B02_SegmentTree/member1_segtree_adt/rangeAdd.cpp `
+    B02_SegmentTree/member1_segtree_adt/rangeQuery.cpp `
+    B02_SegmentTree/member1_segtree_adt/size.cpp `
+    B02_SegmentTree/member1_segtree_adt/test_b02_m1.cpp `
+    -o B02_SegmentTree/member1_segtree_adt/test_b02_m1.exe
 
----
+.\B02_SegmentTree\member1_segtree_adt\test_b02_m1.exe
+```
 
-## 七、最终提交材料自查清单（12 月 31 日 14:00–14:30）
-
-- [ ] 演示录屏（5–10 分钟，≤200MB）：`A11+B02题-录屏.mp4`
-- [ ] 任务分工表（两份）：`A11题-任务分工表`、`B02题-任务分工表`
-- [ ] 实验报告（每题一份，严格按官方模板装订顺序）：`第X组-A11题-实验报告`、`第X组-B02题-实验报告`
-- [ ] 汇报 PPT（6 分钟，两题分开介绍）：`第X组-A11+B02题-ppt`
-- [ ] 源码与可执行文件（检查完整、可独立运行、无无用库文件、附完善 README）
-- [ ] 总压缩包命名：`第X组-A11+B02-提交材料`（注：组号为分组序号，非答辩顺序）
+整组编译时不要加入独立测试入口（`test_m1.cpp`、`test_b02_m1.cpp`），以免与图形界面的 `main.cpp` 产生重复的 `main()` 定义。
