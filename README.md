@@ -34,8 +34,7 @@ CourseProject/
         ├── TicketUI.cpp
         ├── main.cpp
         ├── line.txt            # 线路及初始订单数据文件
-        ├── report.txt          # 统计报告
-        └── temp_stub.cpp       # 临时替代实现（整组编译时不参与）
+        └──report.txt          # 统计报告
 ```
 
 ## 2. 编译环境
