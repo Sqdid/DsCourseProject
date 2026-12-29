@@ -78,27 +78,6 @@ Pop-Location
 
 从 `member4_ui_app` 运行，以便程序访问相对路径下的 `domains.txt`。
 
-### 3.2 域名树控制台测试（如本地存在 `test_m1.cpp`）
-
-```powershell
-g++ -std=c++17 -O2 `
-    A11_DomainManager/common/String.cpp `
-    A11_DomainManager/common/splitDomain.cpp `
-    A11_DomainManager/member1_tree/DomainTree.cpp `
-    A11_DomainManager/member1_tree/destoryTree.cpp `
-    A11_DomainManager/member1_tree/getAll.cpp `
-    A11_DomainManager/member1_tree/getRoot.cpp `
-    A11_DomainManager/member1_tree/insertDomain.cpp `
-    A11_DomainManager/member1_tree/listByTLD.cpp `
-    A11_DomainManager/member2_query/DomainOperator.cpp `
-    A11_DomainManager/member2_query/findInTree.cpp `
-    A11_DomainManager/member1_tree/test_m1.cpp `
-    -o A11_DomainManager/member1_tree/test_m1.exe
-
-.\A11_DomainManager\member1_tree\test_m1.exe
-```
-
-`test_m1.cpp` 目前由 `.gitignore` 忽略，因此仅在该文件存在于本地时使用此命令。
 
 ## 4. B02 编译与运行
 
@@ -127,20 +106,5 @@ Pop-Location
 
 从 `member4_ui_app` 运行，以便程序加载 `line.txt` 并将报告写入 `report.txt`。整组程序使用 `member3_io_bench` 的正式实现，**不要同时编译 `temp_stub.cpp`**，否则会产生重复定义。
 
-### 4.2 线段树 ADT 控制台测试
-
-```powershell
-g++ -std=c++17 -O2 `
-    B02_SegmentTree/member1_segtree_adt/build.cpp `
-    B02_SegmentTree/member1_segtree_adt/pointUpdate.cpp `
-    B02_SegmentTree/member1_segtree_adt/pushUp.cpp `
-    B02_SegmentTree/member1_segtree_adt/rangeAdd.cpp `
-    B02_SegmentTree/member1_segtree_adt/rangeQuery.cpp `
-    B02_SegmentTree/member1_segtree_adt/size.cpp `
-    B02_SegmentTree/member1_segtree_adt/test_b02_m1.cpp `
-    -o B02_SegmentTree/member1_segtree_adt/test_b02_m1.exe
-
-.\B02_SegmentTree\member1_segtree_adt\test_b02_m1.exe
-```
 
 整组编译时不要加入独立测试入口（`test_m1.cpp`、`test_b02_m1.cpp`），以免与图形界面的 `main.cpp` 产生重复的 `main()` 定义。
