@@ -11,11 +11,13 @@ using namespace std;
 
 #define MAX_N 512
 
+// UTF-8转宽字符供EasyX显示中文
 static void toWide(const char* s, wchar_t* out, int cap)
 {
     MultiByteToWideChar(CP_UTF8, 0, s, -1, out, cap);
 }
 
+// 弹窗获取输入并转回UTF-8
 static bool askUtf8(const wchar_t* prompt, const wchar_t* title, char* out, int cap, bool low = false)
 {
     wchar_t wbuf[260] = L"";
@@ -33,6 +35,7 @@ static bool askUtf8(const wchar_t* prompt, const wchar_t* title, char* out, int 
     return true;
 }
 
+// 状态码转中文提示
 static const wchar_t* errText(Status s)
 {
     if (s == OK) return L"操作成功";
@@ -42,6 +45,7 @@ static const wchar_t* errText(Status s)
     return L"文件读写失败";
 }
 
+// 先序递归画孩子兄弟链表，顺便把逆序标签拼回完整域名
 static void drawTreeNode(TreeNode* p, int d, const char* pre, int& row, int scroll)
 {
     if (p == NULL) return;
@@ -73,6 +77,7 @@ static void drawTreeNode(TreeNode* p, int d, const char* pre, int& row, int scro
     drawTreeNode(p->nextSibling, d, pre, row, scroll);
 }
 
+// 画横向柱状图（分类统计和测速）
 static void drawBar(int y, const wchar_t* name, double val, double maxVal, const wchar_t* txt, COLORREF col)
 {
     settextstyle(20, 0, _T("微软雅黑"));
@@ -93,6 +98,7 @@ static void drawBar(int y, const wchar_t* name, double val, double maxVal, const
     outtextxy(935, y + 4, txt);
 }
 
+// 欢迎界面
 void DomainUI::drawStartUI()
 {
     initgraph(1200, 720);
@@ -114,6 +120,7 @@ void DomainUI::drawStartUI()
     outtextxy(565, 462, _T("退出"));
 }
 
+// 欢迎界面鼠标点击判断
 int DomainUI::startChoose(int& judgeflag)
 {
     ExMessage msg = { 0 };
@@ -141,10 +148,11 @@ int DomainUI::startChoose(int& judgeflag)
     }
 }
 
+// 画主界面公共框架
 void DomainUI::mainBody(const wchar_t* tip)
 {
     int total = 0, height = 0;
-    oper.getStats(tree, total, height);
+    oper.getStats(tree, total, height); // 调成员2统计有效域名数和树高
 
     setbkcolor(RGB(245, 248, 252));
     cleardevice();
@@ -193,19 +201,22 @@ void DomainUI::mainBody(const wchar_t* tip)
     }
 }
 
+// 视图0：域名树总览
 void DomainUI::drawTreeView()
 {
     int row = 0;
+    // 调成员1取虚拟根节点的孩子链，从顶层域开始递归画树
     for (TreeNode* q = tree.getRoot()->firstChild; q; q = q->nextSibling)
         drawTreeNode(q, 0, "", row, scroll);
 }
 
+// 视图1：分类统计柱状图
 void DomainUI::drawStatsView()
 {
     DomainInfo arr[MAX_N];
     int cnt = 0, n = 0, tcnt[12] = { 0 }, maxC = 1;
     char types[12][20];
-    tree.getAll(arr, MAX_N, cnt);
+    tree.getAll(arr, MAX_N, cnt); // 调成员1导出全部有效域名
     for (int i = 0; i < cnt; i++)
     {
         if (arr[i].category[0] == '\0') continue;
@@ -223,6 +234,7 @@ void DomainUI::drawStatsView()
     }
 }
 
+// 视图2：排序或顶层域筛选结果列表
 void DomainUI::drawListView()
 {
     settextstyle(18, 0, _T("微软雅黑"));
@@ -240,6 +252,7 @@ void DomainUI::drawListView()
     }
 }
 
+// 视图3：树内查找与快排折半耗时对比图
 void DomainUI::drawSpeedView()
 {
     double maxMs = treeMs > binMs ? treeMs : binMs;
@@ -250,6 +263,7 @@ void DomainUI::drawSpeedView()
     drawBar(260, L"快排折半查找", binMs, maxMs, t2, RGB(52, 168, 83));
 }
 
+// 统一重绘外壳和当前右侧视图
 void DomainUI::drawCurrentView(const wchar_t* tip)
 {
     mainBody(tip);
@@ -259,13 +273,14 @@ void DomainUI::drawCurrentView(const wchar_t* tip)
     else if (curView == 3) drawSpeedView();
 }
 
+// 主工作台事件循环，串联12项功能
 void DomainUI::chooseAndDeal(int& judgeflag)
 {
     ExMessage msg = { 0 };
     if (!loaded)
     {
         srand((unsigned)time(NULL));
-        tool.loadFile("domains.txt", tree);
+        tool.loadFile("domains.txt", tree); // 首次进入调成员3加载初始文件
         loaded = true;
     }
 
@@ -304,7 +319,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                         DomainInfo res = {};
                         if (askUtf8(L"完整域名（如 www.neu.edu.cn）：", L"查询域名", dom, sizeof(dom), true))
                         {
-                            Status s = oper.findInTree(tree, dom, res);
+                            Status s = oper.findInTree(tree, dom, res); // 调成员2树内查找
                             swprintf_s(tip, 256, L"%s", errText(s));
                             drawCurrentView(tip);
                             if (s == OK)
@@ -323,7 +338,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                         DomainInfo info = {};
                         if (askUtf8(L"完整域名：", L"添加 1/3", info.fullDomain, sizeof(info.fullDomain), true))
                         {
-                            if (!tool.checkDomain(info.fullDomain))
+                            if (!tool.checkDomain(info.fullDomain)) // 调成员3前置校验域名格式
                             {
                                 swprintf_s(tip, 256, L"%s", errText(ERR_INVALID));
                                 drawCurrentView(tip);
@@ -333,7 +348,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                             {
                                 if (info.ip[0] == '\0') strcpy_s(info.ip, sizeof(info.ip), "0.0.0.0");
                                 if (info.category[0] == '\0') strcpy_s(info.category, sizeof(info.category), "未分类");
-                                Status s = tool.checkIP(info.ip) ? tree.insertDomain(info) : ERR_INVALID;
+                                Status s = tool.checkIP(info.ip) ? tree.insertDomain(info) : ERR_INVALID; // 调成员3校验IP、成员1插入树
                                 swprintf_s(tip, 256, L"%s", errText(s));
                                 curView = 0;
                                 scroll = 0;
@@ -347,7 +362,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                         char dom[257];
                         if (askUtf8(L"要删除的域名：", L"删除域名", dom, sizeof(dom), true))
                         {
-                            swprintf_s(tip, 256, L"%s", errText(oper.removeDomain(tree, dom)));
+                            swprintf_s(tip, 256, L"%s", errText(oper.removeDomain(tree, dom))); // 调成员2删节点释放子树
                             curView = 0;
                             scroll = 0;
                             drawCurrentView(tip);
@@ -360,7 +375,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                         DomainInfo info = {};
                         if (askUtf8(L"要修改的域名：", L"修改 1/3", dom, sizeof(dom), true))
                         {
-                            Status s = oper.findInTree(tree, dom, info);
+                            Status s = oper.findInTree(tree, dom, info); // 先调成员2查原记录，保留原域名和点击量
                             if (s != OK)
                             {
                                 swprintf_s(tip, 256, L"%s", errText(s));
@@ -369,7 +384,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                                 askUtf8(L"新 IP（可留空）：", L"修改 3/3", info.ip, sizeof(info.ip)))
                             {
                                 if (info.ip[0] == '\0') strcpy_s(info.ip, sizeof(info.ip), "0.0.0.0");
-                                swprintf_s(tip, 256, L"%s", errText(tool.checkIP(info.ip) ? oper.updateDomain(tree, dom, info) : ERR_INVALID));
+                                swprintf_s(tip, 256, L"%s", errText(tool.checkIP(info.ip) ? oper.updateDomain(tree, dom, info) : ERR_INVALID)); // 调成员3校验IP、成员2更新
                             }
                             curView = 0;
                             scroll = 0;
@@ -387,8 +402,8 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                     else if (msg.y > 392 && msg.y < 432)
                     {
                         sortCnt = 0;
-                        tree.getAll(sortArr, MAX_N, sortCnt);
-                        tool.quickSort(sortArr, sortCnt, 0);
+                        tree.getAll(sortArr, MAX_N, sortCnt); // 调成员1导出全部域名
+                        tool.quickSort(sortArr, sortCnt, 0);  // 调成员3按字典序快排
                         curView = 2;
                         scroll = 0;
                         swprintf_s(tip, 256, L"已按域名快速排序（共 %d 条）", sortCnt);
@@ -401,7 +416,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                         if (askUtf8(L"输入顶层域（如 cn / com / edu）：", L"按顶层域筛选", tld, sizeof(tld), true))
                         {
                             sortCnt = 0;
-                            Status s = tree.listByTLD(tld, sortArr, MAX_N, sortCnt);
+                            Status s = tree.listByTLD(tld, sortArr, MAX_N, sortCnt); // 调成员1按顶层域筛选
                             if (s == OK)
                             {
                                 wchar_t wtld[64];
@@ -422,17 +437,18 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                     {
                         DomainInfo arr[MAX_N], tmp;
                         speedCnt = 0;
-                        tree.getAll(arr, MAX_N, speedCnt);
+                        tree.getAll(arr, MAX_N, speedCnt); // 调成员1导出测速样本
                         if (speedCnt > 0)
-                            tool.compareSpeed(tree, oper, tool, arr[0].fullDomain);
+                            tool.compareSpeed(tree, oper, tool, arr[0].fullDomain); // 调成员3测速接口
+                        // 界面层补做高精度计时，方便画对比柱状图
                         LARGE_INTEGER freq, t1, t2, t3, t4;
                         QueryPerformanceFrequency(&freq);
                         QueryPerformanceCounter(&t1);
-                        for (int i = 0; i < speedCnt; i++) oper.findInTree(tree, arr[i].fullDomain, tmp);
+                        for (int i = 0; i < speedCnt; i++) oper.findInTree(tree, arr[i].fullDomain, tmp); // 调成员2树内查找
                         QueryPerformanceCounter(&t2);
-                        DomainInfo* sorted = tool.quickSort(arr, speedCnt, 0);
+                        DomainInfo* sorted = tool.quickSort(arr, speedCnt, 0); // 调成员3快排
                         QueryPerformanceCounter(&t3);
-                        for (int i = 0; i < speedCnt; i++) tool.binarySearch(sorted, speedCnt, arr[i].fullDomain, tmp);
+                        for (int i = 0; i < speedCnt; i++) tool.binarySearch(sorted, speedCnt, arr[i].fullDomain, tmp); // 调成员3折半查找
                         QueryPerformanceCounter(&t4);
                         treeMs = speedCnt ? (double)(t2.QuadPart - t1.QuadPart) * 1000.0 / (double)freq.QuadPart : 0.0;
                         binMs = speedCnt ? (double)(t4.QuadPart - t3.QuadPart) * 1000.0 / (double)freq.QuadPart : 0.0;
@@ -443,7 +459,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                     // 10. 随机生成
                     else if (msg.y > 542 && msg.y < 582)
                     {
-                        tool.generateRandom(20, tree);
+                        tool.generateRandom(20, tree); // 调成员3随机生成20条域名
                         curView = 0;
                         scroll = 0;
                         swprintf_s(tip, 256, L"已随机生成 20 条域名");
@@ -452,7 +468,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                     // 11. 文件加载
                     else if (msg.y > 592 && msg.y < 632)
                     {
-                        Status s = tool.loadFile("domains.txt", tree);
+                        Status s = tool.loadFile("domains.txt", tree); // 调成员3从文件加载
                         curView = 0;
                         scroll = 0;
                         swprintf_s(tip, 256, s == OK ? L"已从 domains.txt 加载" : errText(s));
@@ -461,7 +477,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
                     // 12. 保存文件
                     else if (msg.y > 642 && msg.y < 682)
                     {
-                        Status s = tool.saveFile("domains.txt", tree);
+                        Status s = tool.saveFile("domains.txt", tree); // 调成员3保存到文件
                         swprintf_s(tip, 256, s == OK ? L"已保存到 domains.txt" : errText(s));
                         drawCurrentView(tip);
                     }
@@ -476,6 +492,7 @@ void DomainUI::chooseAndDeal(int& judgeflag)
     }
 }
 
+// 统一启动入口
 void DomainUI::run()
 {
     int judgeflag = 1;
