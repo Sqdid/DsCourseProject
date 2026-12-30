@@ -8,11 +8,13 @@
 #pragma comment(lib, "EasyXw.lib")
 using namespace std;
 
+// UTF-8转宽字符，供EasyX显示中文
 static void toWide(const char* s, wchar_t* out, int cap)
 {
     MultiByteToWideChar(CP_UTF8, 0, s, -1, out, cap);
 }
 
+// 弹窗获取输入并转回UTF-8
 static bool askLine(const wchar_t* prompt, const wchar_t* title, char* buf, int cap)
 {
     wchar_t wbuf[128] = L"";
@@ -22,13 +24,14 @@ static bool askLine(const wchar_t* prompt, const wchar_t* title, char* buf, int 
     return true;
 }
 
+// 中文站名转站点下标，找不到返回-1
 static int findStation(TicketSystem& sys, const char* name)
 {
     vector<OrderRecord> orders;
     SegmentTree seg;
     vector<string> stations;
     int cap = 0;
-    sys.getAll(orders, seg, stations, cap);
+    sys.getAll(orders, seg, stations, cap); // 调成员2获取站点列表
     for (int i = 0; i < (int)stations.size(); i++)
     {
         if (stations[i] == name)
@@ -37,6 +40,7 @@ static int findStation(TicketSystem& sys, const char* name)
     return -1;
 }
 
+// 状态码转中文提示
 static const wchar_t* stateText(State s)
 {
     if (s == OK) return L"操作成功";
@@ -46,6 +50,7 @@ static const wchar_t* stateText(State s)
     return L"文件读写失败";
 }
 
+// 画横向柱状图
 static void drawBar(int y, const wchar_t* name, double val, double maxVal, const wchar_t* txt, COLORREF col)
 {
     settextstyle(20, 0, _T("微软雅黑"));
@@ -66,19 +71,21 @@ static void drawBar(int y, const wchar_t* name, double val, double maxVal, const
     outtextxy(935, y + 4, txt);
 }
 
+// 启动加载line.txt，失败则建默认5站线路
 void TicketUI::initDefaultData()
 {
     if (loaded) return;
     srand((unsigned)time(NULL));
-    if (tool.loadFromFile("line.txt", sys) != OK)
+    if (tool.loadFromFile("line.txt", sys) != OK) // 调成员3从文件加载线路与订单
     {
         vector<string> defStations = { "北京", "秦皇岛", "沈阳", "长春", "哈尔滨" };
-        sys.initLine(defStations, 1000);
-        tool.addSystem(sys);
+        sys.initLine(defStations, 1000); // 调成员2初始化线路（底层成员1建线段树）
+        tool.addSystem(sys);             // 同步给成员3工具对象
     }
     loaded = true;
 }
 
+// 画欢迎界面
 void TicketUI::drawStartUI()
 {
     initgraph(1200, 720);
@@ -100,6 +107,7 @@ void TicketUI::drawStartUI()
     outtextxy(565, 462, _T("退出"));
 }
 
+// 欢迎界面鼠标点击判断
 int TicketUI::startChoose(int& judgeflag)
 {
     ExMessage msg = { 0 };
@@ -127,18 +135,19 @@ int TicketUI::startChoose(int& judgeflag)
     }
 }
 
+// 画主界面公共框架（顶栏概况、左侧9个按钮、底部提示）
 void TicketUI::mainBody(const wchar_t* tip)
 {
     vector<OrderRecord> orders;
     SegmentTree seg;
     vector<string> stations;
     int cap = 0;
-    sys.getAll(orders, seg, stations, cap);
+    sys.getAll(orders, seg, stations, cap); // 调成员2取站点数和满员数
 
     RangeStats allStats = { 0, 0, 0 };
     double allRate = 0.0;
     if (stations.size() >= 2)
-        sys.getSectionStats(0, (int)stations.size() - 1, allStats, allRate);
+        sys.getSectionStats(0, (int)stations.size() - 1, allStats, allRate); // 调成员2算全线上座率（底层成员1区间查询）
 
     setbkcolor(RGB(245, 248, 252));
     cleardevice();
@@ -187,6 +196,7 @@ void TicketUI::mainBody(const wchar_t* tip)
     }
 }
 
+// 画三色铁轨余票热力图和最近订单记录
 void TicketUI::drawHeatmap()
 {
     vector<OrderRecord> orders;
@@ -194,8 +204,8 @@ void TicketUI::drawHeatmap()
     vector<string> stations;
     vector<int> seats;
     int cap = 0;
-    sys.getAll(orders, seg, stations, cap);
-    sys.getAllSegmentSeats(seats);
+    sys.getAll(orders, seg, stations, cap); // 调成员2取站点与历史订单
+    sys.getAllSegmentSeats(seats);          // 调成员2取各段余票（底层成员1区间查询）
 
     settextstyle(18, 0, _T("微软雅黑"));
     settextcolor(RGB(100, 110, 125));
@@ -261,6 +271,7 @@ void TicketUI::drawHeatmap()
     }
 }
 
+// 画指定区段余票统计和平均上座率进度条
 void TicketUI::drawSectionStats()
 {
     wchar_t wf[32], wt[32], info[180], rtxt[40];
@@ -276,6 +287,7 @@ void TicketUI::drawSectionStats()
     drawBar(230, L"区段平均上座率", secRate * 100.0, 100.0, rtxt, RGB(66, 133, 244));
 }
 
+// 画线段树与暴力数组压测耗时对比图
 void TicketUI::drawBenchChart()
 {
     wchar_t head[140], t1[40], t2[40];
@@ -293,6 +305,7 @@ void TicketUI::drawBenchChart()
     drawBar(300, L"暴力数组耗时", bench.bruteForceMs, maxMs, t2, RGB(231, 76, 60));
 }
 
+// 主工作台事件循环，串联9项业务功能
 void TicketUI::chooseAndDeal(int& judgeflag)
 {
     ExMessage msg = { 0 };
@@ -340,7 +353,7 @@ void TicketUI::chooseAndDeal(int& judgeflag)
                                 else
                                 {
                                     int rem = 0;
-                                    State s = sys.queryRemain(a, b, rem);
+                                    State s = sys.queryRemain(a, b, rem); // 调成员2查余票（底层成员1区间最小值）
                                     if (s == OK)
                                     {
                                         toWide(fromName, wf, 32);
@@ -375,7 +388,7 @@ void TicketUI::chooseAndDeal(int& judgeflag)
                                 }
                                 else if (askLine(L"输入购票张数（如 200）：", L"购买车票 3/3", in, sizeof(in)))
                                 {
-                                    State s = (sscanf(in, "%d", &c) == 1) ? sys.buyTicket(a, b, c) : ERR_INVALID;
+                                    State s = (sscanf(in, "%d", &c) == 1) ? sys.buyTicket(a, b, c) : ERR_INVALID; // 调成员2购票（底层成员1区间减）
                                     mainBody(stateText(s));
                                 }
                                 drawHeatmap();
@@ -402,7 +415,7 @@ void TicketUI::chooseAndDeal(int& judgeflag)
                                 }
                                 else if (askLine(L"输入退票张数（如 100）：", L"办理退票 3/3", in, sizeof(in)))
                                 {
-                                    State s = (sscanf(in, "%d", &c) == 1) ? sys.refundTicket(a, b, c) : ERR_INVALID;
+                                    State s = (sscanf(in, "%d", &c) == 1) ? sys.refundTicket(a, b, c) : ERR_INVALID; // 调成员2退票（底层成员1区间加）
                                     mainBody(stateText(s));
                                 }
                                 drawHeatmap();
@@ -414,7 +427,7 @@ void TicketUI::chooseAndDeal(int& judgeflag)
                     {
                         if (askLine(L"输入全线增减座位数（如 200 或 -100）：", L"车厢调座", in, sizeof(in)))
                         {
-                            State s = (sscanf(in, "%d", &a) == 1) ? sys.adjustCapacity(a) : ERR_INVALID;
+                            State s = (sscanf(in, "%d", &a) == 1) ? sys.adjustCapacity(a) : ERR_INVALID; // 调成员2全线调座（底层成员1全区间加）
                             mainBody(stateText(s));
                             drawHeatmap();
                         }
@@ -440,7 +453,7 @@ void TicketUI::chooseAndDeal(int& judgeflag)
                                 }
                                 else
                                 {
-                                    State s = sys.getSectionStats(a, b, secStats, secRate);
+                                    State s = sys.getSectionStats(a, b, secStats, secRate); // 调成员2查区段统计（底层成员1区间查询）
                                     mainBody(stateText(s));
                                     if (s == OK)
                                     {
@@ -457,7 +470,7 @@ void TicketUI::chooseAndDeal(int& judgeflag)
                     // 7. 性能压测
                     else if (msg.y > 472 && msg.y < 520)
                     {
-                        State s = tool.runBenchmark(2000, 1000, 20000, bench);
+                        State s = tool.runBenchmark(2000, 1000, 20000, bench); // 调成员3跑2000站压测（对比成员1线段树与暴力数组）
                         if (s == OK)
                             swprintf_s(tip, 200, L"压测完成：线段树 %.2f ms，暴力 %.2f ms", bench.segTreeMs, bench.bruteForceMs);
                         else
@@ -469,15 +482,15 @@ void TicketUI::chooseAndDeal(int& judgeflag)
                     // 8. 加载线路
                     else if (msg.y > 534 && msg.y < 582)
                     {
-                        State s = tool.loadFromFile("line.txt", sys);
+                        State s = tool.loadFromFile("line.txt", sys); // 调成员3重载线路文件
                         mainBody(s == OK ? L"已从 line.txt 加载线路与订单" : stateText(s));
                         drawHeatmap();
                     }
                     // 9. 导出报告
                     else if (msg.y > 596 && msg.y < 644)
                     {
-                        State s = tool.saveStatsReport("report.txt", sys, bench);
-                        tool.addSystem(sys);
+                        State s = tool.saveStatsReport("report.txt", sys, bench); // 调成员3导出统计报告
+                        tool.addSystem(sys); // 导出后同步sys状态给成员3
                         mainBody(s == OK ? L"已导出统计报告到 report.txt" : stateText(s));
                         drawHeatmap();
                     }
@@ -492,6 +505,7 @@ void TicketUI::chooseAndDeal(int& judgeflag)
     }
 }
 
+// 统一启动入口
 void TicketUI::run()
 {
     int judgeflag = 1;
