@@ -38,10 +38,8 @@ int main()
     for (;;)
     {
         printf("输入待检验域名(quit进行下一项):");
-        scanf("%s", &test2);
-        if (strcmp(test2, "quit") == 0)
-            break;
-        else if (tool.checkDomain(test2))
+        scanf("%s",&test2);
+        if(tool.checkDomain(test2))
             printf("域名合法\n");
         else
             printf("域名非法\n");
