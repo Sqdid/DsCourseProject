@@ -39,7 +39,7 @@ int main()
     {
         printf("输入待检验域名(quit进行下一项):");
         scanf("%s",&test2);
-        if(tool.checkIP(test2))
+        if(tool.checkDomain(test2))
             printf("域名合法\n");
         else if(strcmp(test2,"quit")==0)
         break;
