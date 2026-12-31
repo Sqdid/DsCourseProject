@@ -44,7 +44,7 @@ int main()
     loaded.queryRemain(0, 2, remain);
     printf("读取后 A->C 剩余票数:%d\n", remain);
     BenchResult bench;
-    state = tool.runBenchmark(5, 10, 20, bench);
+    state = tool.runBenchmark(5, 100, 200, bench);
     printf("runBenchmark:%d\n", (int)state);
     printf("站点数=%d\n", bench.stationCount);
     printf("操作数=%d\n", bench.opCount);
