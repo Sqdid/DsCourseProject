@@ -21,8 +21,31 @@ int main()
 
     check(tool.checkIP("192.168.1.1") && !tool.checkIP("256.1.1.1") && !tool.checkIP("1.2.3"),
           "checkIP：合法IP返回true，越界/段数不足返回false\n");
+    char test1[256],test2[256];
+    for(;;)
+    {
+        printf("输入待检验IP(quit进行下一项):");
+        scanf("%s",&test1);
+        if(tool.checkIP(test1))
+            printf("IP合法\n");
+        else if(strcmp(test1,"quit")==0)
+        break;
+        else
+            printf("IP非法\n");
+    }
     check(tool.checkDomain("www.baidu.com") && !tool.checkDomain("www_baidu.com"),
           "checkDomain；合法域名返回true，含非法字符返回false\n");
+    for(;;)
+    {
+        printf("输入待检验域名(quit进行下一项):");
+        scanf("%s",&test2);
+        if(tool.checkIP(test2))
+            printf("域名合法\n");
+        else if(strcmp(test2,"quit")==0)
+        break;
+        else
+            printf("域名非法\n");
+   }
     check(tool.generateRandom(100, tree) == Status::OK, "generateRandom：返回Status::OK");
     DomainInfo arr[128];
     int count = 0;
